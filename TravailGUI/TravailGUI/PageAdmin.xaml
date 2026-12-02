@@ -9,6 +9,6 @@
     mc:Ignorable="d">
 
     <Grid>
-        <TextBlock Text="Admin"/>
+        <TextBlock Text="Admin" Foreground="Black"/>
     </Grid>
 </Page>

@@ -26,6 +26,8 @@ namespace TravailGUI
         public PageAdmin()
         {
             InitializeComponent();
+            System.Diagnostics.Debug.WriteLine("PageAdmin chargée !");
+
         }
     }
 }

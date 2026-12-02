@@ -9,7 +9,7 @@
     mc:Ignorable="d">
 
     <Grid>
-        <TextBlock Text="Activite"/>
+        <TextBlock Text="Activite" Foreground="Black"/>
 
     </Grid>
 </Page>
