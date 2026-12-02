@@ -13,7 +13,75 @@
         <MicaBackdrop />
     </Window.SystemBackdrop>
 
-    <Grid>
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="240"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
 
-    </Grid>
+		<!-- MENU LATÉRAL -->
+		<Border Grid.Column="0" Background="#101323">
+			<DockPanel>
+
+				<StackPanel DockPanel.Dock="Top" Margin="20">
+
+					<TextBlock Text="GESTION ACTIVITÉS"
+                               Foreground="#A66CFF"
+                               FontSize="20"
+                               FontWeight="Bold"
+                               Margin="0,15,0,30"/>
+
+					<Button Content="Tableau de bord"
+                            Tag="Dashboard"
+                            Style="{StaticResource MenuButton}"/>
+
+					<TextBlock Text="GESTION"
+                               Foreground="#777D99"
+                               Margin="5,25,0,10"/>
+
+					<Button Content="Administrateurs"
+                            Style="{StaticResource MenuButton}"/>
+
+					<Button Content="Adhérents"
+                            Style="{StaticResource MenuButton}"/>
+
+					<Button Content="Activités"
+                            Style="{StaticResource MenuButton}"/>
+
+					<Button Content="Séances"
+                            Style="{StaticResource MenuButton}"/>
+
+				</StackPanel>
+
+				<Button Content="Déconnexion"
+                        DockPanel.Dock="Bottom"
+                        Margin="20"
+                        Background="#292E43"
+                        Foreground="White"
+                        Padding="12"
+                        BorderThickness="0"/>
+
+			</DockPanel>
+		</Border>
+
+		<!-- CONTENU -->
+		<Grid Grid.Column="1" Margin="30">
+			<Frame x:Name="MainFrame"
+                   NavigationUIVisibility="Hidden"/>
+		</Grid>
+
+	</Grid>
+
+	<Window.Resources>
+		<Style x:Key="MenuButton" TargetType="Button">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#DADCEC"/>
+			<Setter Property="FontSize" Value="15"/>
+			<Setter Property="Padding" Value="15"/>
+			<Setter Property="Margin" Value="0,4"/>
+			<Setter Property="HorizontalContentAlignment" Value="Left"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+	</Window.Resources>
 </Window>

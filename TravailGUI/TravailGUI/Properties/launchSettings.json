@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "TravailGUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "TravailGUI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
