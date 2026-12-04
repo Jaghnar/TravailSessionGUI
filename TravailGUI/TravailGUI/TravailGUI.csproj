@@ -19,6 +19,9 @@
     <None Remove="PageActivites.xaml" />
     <None Remove="PageAdherents.xaml" />
     <None Remove="PageAdmin.xaml" />
+    <None Remove="PageAjoutAdherents.xaml" />
+    <None Remove="PageDetailsAdherents.xaml" />
+    <None Remove="PageModifAdherents.xaml" />
     <None Remove="PageSeances.xaml" />
   </ItemGroup>
 
@@ -59,6 +62,21 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="*" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageDetailsAdherents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageModifAdherents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageAjoutAdherents.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="PageSeances.xaml">

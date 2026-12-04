@@ -29,5 +29,7 @@ namespace TravailGUI
             System.Diagnostics.Debug.WriteLine("PageAdmin chargée !");
 
         }
+
+       
     }
 }
