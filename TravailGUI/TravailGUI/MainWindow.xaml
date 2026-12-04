@@ -19,7 +19,7 @@
             PaneDisplayMode="Left"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="True"
-            SelectionChanged="NavView_SelectionChanged"
+            ItemInvoked="NavView_ItemInvoked"
            
             Foreground="White">
 
@@ -71,6 +71,14 @@
             </NavigationView.MenuItems>
 
             <NavigationView.FooterMenuItems>
+                <NavigationViewItem
+                    Content="Connexion"
+                    Tag="Login">   
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="LeaveChat"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+                
                 <NavigationViewItem
                     Content="Déconnexion"
                     Tag="Logout">

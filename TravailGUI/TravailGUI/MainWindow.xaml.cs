@@ -32,17 +32,17 @@ namespace TravailGUI
             ContentFrame.Navigate(typeof(MainPage));
         }
 
-        private void NavView_SelectionChanged(NavigationView sender,NavigationViewSelectionChangedEventArgs args)
+        private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
         {
-            if (args.SelectedItemContainer is NavigationViewItem item)
+            if (args.InvokedItemContainer is NavigationViewItem item)
             {
-                switch(item.Tag)
+                switch (item.Tag)
                 {
                     case "Administrateurs":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdmin))
                         {
                             ContentFrame.Navigate(typeof(PageAdmin));
-                        } 
+                        }
                         break;
                     case "Adherents":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdherents))
@@ -62,8 +62,27 @@ namespace TravailGUI
                             ContentFrame.Navigate(typeof(PageSeances));
                         }
                         break;
+                    case "Login":
+                        login();
+                        break;
+                    case "Logout":
+
+                        break;
                 }
+
             }
         }
+
+        public async void login()
+        {
+            UserLoginDialog dialog = new UserLoginDialog();
+
+            dialog.XamlRoot = NavView.XamlRoot;
+            dialog.DefaultButton = ContentDialogButton.Close;
+
+            ContentDialogResult resultat = await dialog.ShowAsync();
+        }
+
+        
     }
 }

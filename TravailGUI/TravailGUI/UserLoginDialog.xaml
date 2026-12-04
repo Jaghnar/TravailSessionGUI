@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentDialog
+    x:Class="TravailGUI.UserLoginDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:TravailGUI"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+
+    Title="Authentification"
+    PrimaryButtonText="Se connecter"
+    CloseButtonText="Annuler"
+    DefaultButton="Primary"
+    CloseButtonClick="ContentDialog_CloseButtonClick"
+    PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
+    Closing="ContentDialog_Closing"
+    >
+
+    <StackPanel Spacing="18" Padding="10">
+
+        <!-- En-tête -->
+        <StackPanel Spacing="5">
+            <TextBlock
+                Text="Bienvenue"
+                FontSize="26"
+                FontWeight="Bold"
+                Foreground="#F5F3FF"/>
+
+            <TextBlock
+                Text="Sélectionnez votre type de compte pour continuer."
+                FontSize="13"
+                Foreground="#A1A1AA"
+                TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <!-- Sélection du rôle -->
+        <TextBlock
+            Text="TYPE DE COMPTE"
+            FontSize="11"
+            FontWeight="SemiBold"
+            Foreground="#A78BFA"
+            CharacterSpacing="100"/>
+
+        <RadioButtons
+            x:Name="rdb_role"
+            SelectedIndex="0"
+            SelectionChanged="rdb_role_SelectionChanged"
+            HorizontalAlignment="Stretch">
+
+            <RadioButtons.Items>
+
+                <RadioButton
+                    x:Name="rb_admin"
+                    Tag="admin"
+                    Margin="0,5"
+                    Padding="12"
+                    GroupName="Role">
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <FontIcon
+                            Glyph="&#xE77B;"
+                            FontSize="22"
+                            Foreground="#A78BFA"/>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock
+                                Text="Administrateur"
+                                FontWeight="SemiBold"
+                                Foreground="#F5F3FF"/>
+
+                            <TextBlock
+                                Text="Accès à la gestion du système"
+                                FontSize="12"
+                                Foreground="#A1A1AA"/>
+                        </StackPanel>
+                    </StackPanel>
+                </RadioButton>
+
+                <RadioButton
+                    x:Name="rb_adherent"
+                    Tag="adherent"
+                    Margin="0,5"
+                    Padding="12"
+                    GroupName="Role">
+
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <FontIcon
+                            Glyph="&#xE716;"
+                            FontSize="22"
+                            Foreground="#A78BFA"/>
+
+                        <StackPanel Spacing="2">
+                            <TextBlock
+                                Text="Adhérent"
+                                FontWeight="SemiBold"
+                                Foreground="#F5F3FF"/>
+
+                            <TextBlock
+                                Text="Accès à votre espace adhérent"
+                                FontSize="12"
+                                Foreground="#A1A1AA"/>
+                        </StackPanel>
+                    </StackPanel>
+                </RadioButton>
+
+            </RadioButtons.Items>
+        </RadioButtons>
+
+        <!-- Identifiant -->
+        <StackPanel Spacing="7">
+
+            <TextBlock
+                x:Name="lbl_identifiant"
+                Text="Nom d'utilisateur"
+                FontWeight="SemiBold"
+                Foreground="#E4E4E7"/>
+
+            <TextBox
+                x:Name="tbx_user"
+                PlaceholderText="Entrez votre nom d'utilisateur"
+                Height="42"
+                Padding="10"
+                CornerRadius="8"/>
+
+        </StackPanel>
+
+        <!-- Mot de passe -->
+        <StackPanel
+            x:Name="pnl_password"
+            Spacing="7">
+
+            <TextBlock
+                Text="Mot de passe"
+                FontWeight="SemiBold"
+                Foreground="#E4E4E7"/>
+
+            <PasswordBox
+                x:Name="pwd_user"
+                PlaceholderText="Entrez votre mot de passe"
+                Height="42"
+                Padding="10"
+                CornerRadius="8"/>
+
+        </StackPanel>
+
+        <!-- Message d'erreur -->
+        <TextBlock
+            x:Name="lbl_erreur"
+            Text=""
+            Foreground="#F87171"
+            FontSize="12"
+            TextWrapping="Wrap"
+            Visibility="Collapsed"/>
+
+    </StackPanel>
+
+</ContentDialog>
