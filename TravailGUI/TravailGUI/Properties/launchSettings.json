@@ -1,9 +1,9 @@
 {
   "profiles": {
-    "Travail Session GUI (Package)": {
+    "TravailGUI (Package)": {
       "commandName": "MsixPackage"
     },
-    "Travail Session GUI (Unpackaged)": {
+    "TravailGUI (Unpackaged)": {
       "commandName": "Project"
     }
   }
