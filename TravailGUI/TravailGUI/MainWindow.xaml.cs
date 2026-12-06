@@ -26,13 +26,12 @@ namespace TravailGUI
 
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
-
             AppWindow.SetIcon("Assets/AppIcon.ico");
-
-            // Navigate the root frame to the main page on startup.
-            ContentFrame.Navigate(typeof(MainPage));
             log = SingletonLogin.getInstance();
             ActualiserPermission();
+            ContentFrame.Navigate(typeof(PageActivites));
+           // navActivites.IsSelected = true;
+            
         }
 
         private void ActualiserPermission()
@@ -102,9 +101,8 @@ namespace TravailGUI
                     case "Login":
                         login();
                         break;
-                    case "Logout":
-                        log.Deconnecter();
-                        ActualiserPermission();
+                    case "Logout":         
+                        logout();
                         break;
                 }
 
@@ -122,6 +120,29 @@ namespace TravailGUI
             if (resultat == ContentDialogResult.Primary)
             {
                 ActualiserPermission();
+            }
+        }
+         public async void logout()
+        {
+            ContentDialog confirmation = new ContentDialog
+            {
+                Title = "Confirmer la déconnexion",
+                Content = "Voulez-vous vraiment vous déconnecter ?",
+                PrimaryButtonText = "Oui, me déconnecter",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Primary,
+                XamlRoot = this.Content.XamlRoot
+            };
+
+            ContentDialogResult resultat = await confirmation.ShowAsync();
+            if (resultat == ContentDialogResult.Primary)
+            {
+                log.Deconnecter();
+
+                ActualiserPermission();
+
+                ContentFrame.Content = null;
+                NavView.SelectedItem = null;
             }
         }
 
