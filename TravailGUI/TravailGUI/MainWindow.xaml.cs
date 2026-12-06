@@ -19,6 +19,7 @@ namespace TravailGUI
     /// </summary>
     public sealed partial class MainWindow : Window
     {
+        SingletonLogin log;
         public MainWindow()
         {
             InitializeComponent();
@@ -30,6 +31,42 @@ namespace TravailGUI
 
             // Navigate the root frame to the main page on startup.
             ContentFrame.Navigate(typeof(MainPage));
+            log = SingletonLogin.getInstance();
+            ActualiserPermission();
+        }
+
+        private void ActualiserPermission()
+        { 
+
+            if (!log.estConnecte)
+            {
+                navAdmin.IsEnabled = false;
+                navAdherents.IsEnabled = false;
+                navActivites.IsEnabled = false;
+                navSeances.IsEnabled = false;
+                navLogin.IsEnabled = true;
+                navLogout.IsEnabled = false;
+            }
+            else if (log.roleUsager == "admin")
+            {
+                navAdmin.IsEnabled = true;
+                navAdherents.IsEnabled = true;
+                navActivites.IsEnabled = true;
+                navSeances.IsEnabled = true;
+                navLogin.IsEnabled = false;
+                navLogout.IsEnabled = true;
+            }
+            else if (log.roleUsager == "adherant")
+            {
+                navAdmin.IsEnabled = false;
+                navAdherents.IsEnabled = true;
+                navActivites.IsEnabled = true;
+                navSeances.IsEnabled = true;
+                navLogin.IsEnabled = false;
+                navLogout.IsEnabled = true;
+            }
+
+
         }
 
         private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
@@ -81,6 +118,10 @@ namespace TravailGUI
             dialog.DefaultButton = ContentDialogButton.Close;
 
             ContentDialogResult resultat = await dialog.ShowAsync();
+            if (resultat == ContentDialogResult.Primary)
+            {
+                ActualiserPermission();
+            }
         }
 
         

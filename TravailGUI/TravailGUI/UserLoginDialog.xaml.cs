@@ -13,6 +13,8 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 
+
+
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
@@ -21,6 +23,7 @@ namespace TravailGUI;
 public sealed partial class UserLoginDialog : ContentDialog
 {
     bool canClose = true; //permet de savoir si on peut fermer la boite de dialogue
+
     public UserLoginDialog()
     {
         InitializeComponent();
@@ -50,6 +53,8 @@ public sealed partial class UserLoginDialog : ContentDialog
         tbx_user.Description = "";
         pwd_user.Description = "";
 
+        SingletonLogin login = SingletonLogin.getInstance();
+
         if (rdb_role.SelectedItem == rb_admin)
         {
             if (string.IsNullOrWhiteSpace(tbx_user.Text))
@@ -64,11 +69,17 @@ public sealed partial class UserLoginDialog : ContentDialog
                 canClose = false;
             }
 
-            if(canClose == true)
+            if (canClose == true)
             {
                 string username = tbx_user.Text;
                 string motDePasse = pwd_user.Password;
 
+                if (!login.ConnectAdmin(username, motDePasse))
+                {
+                    lbl_erreur.Text = "Informations incorrects.";
+                    lbl_erreur.Visibility = Visibility.Visible;
+                    canClose = false;
+                }
             }
         }
         else if (rdb_role.SelectedItem == rb_adherent)
@@ -82,7 +93,12 @@ public sealed partial class UserLoginDialog : ContentDialog
             if (canClose == true)
             {
                 string username = tbx_user.Text;
-
+                if (!login.ConnectAdherant(username))
+                {
+                    lbl_erreur.Text = "Usager introuvable.";
+                    lbl_erreur.Visibility = Visibility.Visible;
+                    canClose = false;
+                }
             }
         }
     }

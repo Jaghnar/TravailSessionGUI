@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 
+
 <ContentDialog
     x:Class="TravailGUI.UserLoginDialog"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -15,8 +16,7 @@
     DefaultButton="Primary"
     CloseButtonClick="ContentDialog_CloseButtonClick"
     PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
-    Closing="ContentDialog_Closing"
-    >
+    Closing="ContentDialog_Closing">
 
     <StackPanel Spacing="18" Padding="10">
 
@@ -124,6 +124,15 @@
                 Padding="10"
                 CornerRadius="8"/>
 
+            <!-- Erreur identifiant -->
+            <TextBlock
+                x:Name="lbl_erreur_user"
+                Foreground="#F87171"
+                FontSize="12"
+                Margin="5,2,0,0"
+                TextWrapping="Wrap"
+                Visibility="Collapsed"/>
+
         </StackPanel>
 
         <!-- Mot de passe -->
@@ -143,9 +152,18 @@
                 Padding="10"
                 CornerRadius="8"/>
 
+            <!-- Erreur mot de passe -->
+            <TextBlock
+                x:Name="lbl_erreur_pwd"
+                Foreground="#F87171"
+                FontSize="12"
+                Margin="5,2,0,0"
+                TextWrapping="Wrap"
+                Visibility="Collapsed"/>
+
         </StackPanel>
 
-        <!-- Message d'erreur -->
+        <!-- Erreur générale -->
         <TextBlock
             x:Name="lbl_erreur"
             Text=""
