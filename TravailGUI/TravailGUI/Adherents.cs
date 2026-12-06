@@ -22,3 +22,4 @@ namespace TravailGUI
             return $"Numéro d'adhérent: {NumAdherent}, Nom : {NomAdherent}, Prénom  : {PrenomAdherent}, Adresse: {AdrAdherent}, Date de naissance : {DateNaissAdherent}, Âge: {AgeAdherent}";
     }
 }
+}

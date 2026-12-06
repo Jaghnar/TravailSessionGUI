@@ -19,7 +19,11 @@
     <None Remove="PageActivites.xaml" />
     <None Remove="PageAdherents.xaml" />
     <None Remove="PageAdmin.xaml" />
+    <None Remove="PageAjoutActivite.xaml" />
+    <None Remove="PageDetailsActivite.xaml" />
+    <None Remove="PageModificationActivite.xaml" />
     <None Remove="PageSeances.xaml" />
+    <None Remove="PageTypeActivite.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -59,6 +63,27 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="*" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageTypeActivite.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageDetailsActivite.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageModificationActivite.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageAjoutActivite.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="PageSeances.xaml">
