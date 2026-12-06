@@ -27,5 +27,29 @@ namespace TravailGUI
         {
             InitializeComponent();
         }
+        private void Recherche_Changee(object sender, TextChangedEventArgs e)
+        {
+
+        }
+
+        private void Details_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(PageDetailsSeance));
+        }
+
+        private void Ajouter_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(PageAjoutSeance));
+        }
+
+        private void Modifier_Click(object sender, RoutedEventArgs e)
+        {
+            Frame.Navigate(typeof(PageModificationSeance));
+        }
+
+        private void Supprimer_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }
