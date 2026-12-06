@@ -27,7 +27,15 @@ namespace TravailGUI
         {
             InitializeComponent();
             System.Diagnostics.Debug.WriteLine("PageAdmin chargée !");
+            SingletonAdmin admin = SingletonAdmin.getInstance();
+            listeAdministrateurs.ItemsSource = admin.administrateurs;
+        }
+
+        private void Button_Click_Ajout(object sender, RoutedEventArgs e)
+        {
 
         }
+
+        
     }
 }
