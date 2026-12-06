@@ -103,7 +103,8 @@ namespace TravailGUI
                         login();
                         break;
                     case "Logout":
-
+                        log.Deconnecter();
+                        ActualiserPermission();
                         break;
                 }
 
