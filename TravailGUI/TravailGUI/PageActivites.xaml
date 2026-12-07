@@ -8,8 +8,51 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-        <TextBlock Text="Activite" Foreground="Black"/>
-
+    <Grid Padding="28" RowSpacing="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <StackPanel Spacing="5">
+            <TextBlock Text="Gestion des activités" FontSize="32" FontWeight="SemiBold" Foreground="#153653" />
+            <TextBlock Text="Consultez les activités du centre de loisirs." Foreground="#153653" />
+        </StackPanel>
+        <Border Grid.Row="1" Background="White" CornerRadius="8" Padding="14">
+            <StackPanel Spacing="10">
+                <TextBox x:Name="txtRecherche" PlaceholderText="Rechercher par nom ou catégorie..." TextChanged="Recherche_Changee" />
+                <StackPanel Spacing="8">
+                    <Button HorizontalAlignment="Left" Content="Voir les détails" Click="Details_Click" Background="#153653" Foreground="White" />
+                    <StackPanel x:Name="panneauAdmin" Orientation="Horizontal" Spacing="8" Visibility="Collapsed">
+                        <Button Content="+ Ajouter" Click="Ajouter_Click" Background="#087E8B" Foreground="White" />
+                        <Button Content="Modifier" Click="Modifier_Click" />
+                        <Button Content="Supprimer" Click="Supprimer_Click" />
+                        <Button Content="Catégories" Click="Types_Click" />
+                        <Button Content="Exporter CSV" Click="Exporter_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <StackPanel Grid.Row="2" Spacing="4">
+            <TextBlock x:Name="txtNombre" Foreground="#153653" FontWeight="SemiBold" />
+            <TextBlock x:Name="txtMessage" Foreground="#153653" TextWrapping="Wrap" />
+        </StackPanel>
+        <GridView Grid.Row="3" x:Name="listeActivites" SelectionMode="Single">
+            <GridView.ItemTemplate>
+                <DataTemplate>
+                    <Border Width="240" Background="White" CornerRadius="8" Padding="12" Margin="4" BorderBrush="#D1DFE8" BorderThickness="1">
+                        <StackPanel Spacing="8">
+                            <Border Height="125" Background="#EAF2F8" CornerRadius="6">
+                                <Image Source="{Binding ImageAffichee}" Stretch="UniformToFill" />
+                            </Border>
+                            <TextBlock Text="{Binding Nom}" FontSize="19" FontWeight="SemiBold" Foreground="#153653" TextWrapping="Wrap" />
+                            <TextBlock Text="{Binding NomType}" Foreground="#087E8B" />
+                            <TextBlock Text="{Binding PrixAffiche}" Foreground="#27864A" FontWeight="SemiBold" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
     </Grid>
 </Page>
