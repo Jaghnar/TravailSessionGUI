@@ -27,5 +27,15 @@ namespace TravailGUI
         {
             InitializeComponent();
         }
+
+        private void btnModifier_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void btnRetour_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

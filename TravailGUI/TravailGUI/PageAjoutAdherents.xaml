@@ -8,7 +8,339 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
+    <!-- GRID PRINCIPALE -->
+    <Grid Background="#EEF4FA">
+
+        <!-- SCROLLVIEWER -->
+        <ScrollViewer
+            VerticalScrollBarVisibility="Auto"
+            VerticalScrollMode="Enabled"
+            HorizontalScrollBarVisibility="Disabled"
+            HorizontalScrollMode="Disabled"
+            ZoomMode="Disabled">
+
+            <!-- GRID CONTENANT TOUT LE CONTENU -->
+            <Grid
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Top">
+
+                <StackPanel
+                    HorizontalAlignment="Center"
+                    MaxWidth="850"
+                    Margin="30,25,30,30"
+                    Spacing="20">
+
+                    <!-- EN-TÊTE -->
+                    <Grid Height="145">
+
+                        <Border
+                            CornerRadius="18"
+                            Background="#DCEBF8">
+
+                            <Grid>
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel
+                                    VerticalAlignment="Center"
+                                    Margin="30,15,0,15"
+                                    Spacing="8">
+
+                                    <TextBlock
+                                        Text="GESTION DES ADHÉRENTS"
+                                        FontSize="12"
+                                        FontWeight="Bold"
+                                        Foreground="#168C9A" />
+
+                                    <TextBlock
+                                        Text="Ajouter un adhérent"
+                                        FontSize="30"
+                                        FontWeight="Bold"
+                                        Foreground="#17365D"
+                                        TextWrapping="Wrap" />
+
+                                    <TextBlock
+                                        Text="Enregistrez un nouveau membre du centre de loisirs."
+                                        FontSize="14"
+                                        Foreground="#52677F"
+                                        TextWrapping="Wrap" />
+
+                                </StackPanel>
+
+                                <Border
+                                    Grid.Column="1"
+                                    Width="90"
+                                    Height="90"
+                                    Margin="20"
+                                    CornerRadius="50"
+                                    Background="#C3E7EF"
+                                    VerticalAlignment="Center">
+
+                                    <FontIcon
+                                        Glyph="&#xE77B;"
+                                        FontSize="42"
+                                        Foreground="#087F91"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center" />
+
+                                </Border>
+
+                            </Grid>
+
+                        </Border>
+
+                    </Grid>
+
+                    <!-- CARTE DU FORMULAIRE -->
+                    <Border
+                        Background="White"
+                        BorderBrush="#D5E1ED"
+                        BorderThickness="1"
+                        CornerRadius="18"
+                        Padding="30">
+
+                        <StackPanel Spacing="18">
+
+                            <!-- TITRE -->
+                            <StackPanel Spacing="5">
+
+                                <TextBlock
+                                    Text="Informations personnelles"
+                                    FontSize="22"
+                                    FontWeight="Bold"
+                                    Foreground="#17365D" />
+
+                                <TextBlock
+                                    Text="Veuillez remplir les informations du nouvel adhérent."
+                                    FontSize="14"
+                                    Foreground="#718096" />
+
+                            </StackPanel>
+
+                            <Rectangle
+                                Height="2"
+                                Fill="#E4EDF5" />
+
+                            <!-- NUMÉRO D'ADHÉRENT -->
+                            <StackPanel Spacing="7">
+
+                                <TextBlock
+                                    Text="Numéro d'adhérent"
+                                    FontWeight="SemiBold"
+                                    Foreground="#17365D" />
+
+                                <TextBox
+                                    x:Name="tbxNumeroAdherent"
+                                    Height="45"
+                                    Padding="12,8"
+                                    PlaceholderText="Ex : ADH-00001" />
+
+                                <TextBlock
+                                    x:Name="lblErreurNumero"
+                                    Foreground="#D93025"
+                                    FontSize="12"
+                                    TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <!-- PRÉNOM ET NOM -->
+                            <Grid ColumnSpacing="20">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!-- PRÉNOM -->
+                                <StackPanel
+                                    Grid.Column="0"
+                                    Spacing="7">
+
+                                    <TextBlock
+                                        Text="Prénom"
+                                        FontWeight="SemiBold"
+                                        Foreground="#17365D" />
+
+                                    <TextBox
+                                        x:Name="tbxPrenom"
+                                        Height="45"
+                                        Padding="12,8"
+                                        PlaceholderText="Ex : Camille" />
+
+                                    <TextBlock
+                                        x:Name="lblErreurPrenom"
+                                        Foreground="#D93025"
+                                        FontSize="12"
+                                        TextWrapping="Wrap" />
+
+                                </StackPanel>
+
+                                <!-- NOM -->
+                                <StackPanel
+                                    Grid.Column="1"
+                                    Spacing="7">
+
+                                    <TextBlock
+                                        Text="Nom"
+                                        FontWeight="SemiBold"
+                                        Foreground="#17365D" />
+
+                                    <TextBox
+                                        x:Name="tbxNom"
+                                        Height="45"
+                                        Padding="12,8"
+                                        PlaceholderText="Ex : Bernard" />
+
+                                    <TextBlock
+                                        x:Name="lblErreurNom"
+                                        Foreground="#D93025"
+                                        FontSize="12"
+                                        TextWrapping="Wrap" />
+
+                                </StackPanel>
+
+                            </Grid>
+
+                            <!-- ADRESSE -->
+                            <StackPanel Spacing="7">
+
+                                <TextBlock
+                                    Text="Adresse complète"
+                                    FontWeight="SemiBold"
+                                    Foreground="#17365D" />
+
+                                <TextBox
+                                    x:Name="tbxAdresse"
+                                    Height="45"
+                                    Padding="12,8"
+                                    PlaceholderText="Ex : 125 rue des Érables, Trois-Rivières"
+                                    TextWrapping="Wrap" />
+
+                                <TextBlock
+                                    x:Name="lblErreurAdresse"
+                                    Foreground="#D93025"
+                                    FontSize="12"
+                                    TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <!-- DATE DE NAISSANCE -->
+                            <StackPanel Spacing="7">
+
+                                <TextBlock
+                                    Text="Date de naissance"
+                                    FontWeight="SemiBold"
+                                    Foreground="#17365D" />
+
+                                <DatePicker
+
+                                    x:Name="dpDateNaissance"
+                                    Height="45"
+                                    HorizontalAlignment="Stretch"
+                                    MaxYear="{x:Bind MaxDate, Mode=OneWay}" />
+
+                                <TextBlock
+                                    x:Name="lblErreurDate"
+                                    Foreground="#D93025"
+                                    FontSize="12"
+                                    TextWrapping="Wrap" />
+
+                            </StackPanel>
+
+                            <!-- INFORMATION -->
+                            <Border
+                                Background="#EDF7FA"
+                                CornerRadius="10"
+                                Padding="15">
+
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    Spacing="12">
+
+                                    <FontIcon
+                                        Glyph="&#xE946;"
+                                        Foreground="#168C9A"
+                                        FontSize="20"
+                                        VerticalAlignment="Center" />
+
+                                    <TextBlock
+                                        Text="L'âge sera calculé automatiquement lors de l'enregistrement."
+                                        Foreground="#31566F"
+                                        FontSize="13"
+                                        TextWrapping="Wrap"
+                                        VerticalAlignment="Center" />
+
+                                </StackPanel>
+
+                            </Border>
+
+                            <!-- PROGRESS RING -->
+                            <ProgressRing
+                                x:Name="prRing"
+                                Width="35"
+                                Height="35"
+                                IsActive="False"
+                                Visibility="Collapsed"
+                                HorizontalAlignment="Center" />
+
+                            <!-- BOUTONS -->
+                            <Grid
+                                Margin="0,8,0,0"
+                                ColumnSpacing="15">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <Button
+                                    x:Name="btnAnnuler"
+                                    Grid.Column="0"
+                                    Height="48"
+                                    Background="#E8EEF5"
+                                    Foreground="#17365D"
+                                    BorderThickness="0"
+                                    Content="Annuler"
+                                    FontSize="15"
+                                    FontWeight="SemiBold"
+                                    Click="btnAnnuler_Click" />
+
+                                <Button
+                                    x:Name="btnAjouter"
+                                    Grid.Column="1"
+                                    Height="48"
+                                    Background="#087F91"
+                                    Foreground="White"
+                                    BorderThickness="0"
+                                    Content="Ajouter l'adhérent"
+                                    FontSize="15"
+                                    FontWeight="Bold"
+                                    Click="btnAjouter_Click" />
+
+                            </Grid>
+
+                        </StackPanel>
+
+                    </Border>
+
+                    <!-- PIED DE PAGE -->
+                    <TextBlock
+                        Text="CENTRE DE LOISIRS  •  GESTION DES ADHÉRENTS"
+                        HorizontalAlignment="Center"
+                        FontSize="11"
+                        FontWeight="SemiBold"
+                        Foreground="#8295A9"
+                        Margin="0,0,0,10" />
+
+                </StackPanel>
+
+            </Grid>
+
+        </ScrollViewer>
 
     </Grid>
+
 </Page>

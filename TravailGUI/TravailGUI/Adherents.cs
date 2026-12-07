@@ -17,6 +17,7 @@ namespace TravailGUI
         public DateTime Date_naissance { get; set; }
 
         public int Age { get; set; }
+
         public override string ToString()
         {
             return $"Numéro d'adhérent: {Num_adherant}, Nom : {Nom}, Prénom  : {Prenom}, Adresse: {Adresse}, Date de naissance : {Date_naissance}, Âge: {Age}";

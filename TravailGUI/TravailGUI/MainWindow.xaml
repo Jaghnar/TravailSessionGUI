@@ -16,71 +16,57 @@
 
         <NavigationView
             x:Name="NavView"
-            PaneDisplayMode="Left"
+            Foreground="White"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="True"
-            SelectionChanged="NavView_SelectionChanged"
-           
-            Foreground="White">
+            PaneDisplayMode="Left"
+            SelectionChanged="NavView_SelectionChanged">
 
             <NavigationView.MenuItems>
 
-                <NavigationViewItem
-                    Content="Tableau de bord"
-                    Tag="Dashboard">
+                <NavigationViewItem Content="Tableau de bord" Tag="Dashboard">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Home"/>
+                        <SymbolIcon Symbol="Home" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
-                <NavigationViewItemHeader
-                    Content="GESTION"/>
+                <NavigationViewItemHeader Content="GESTION" />
 
-                <NavigationViewItem
-                    Content="Administrateurs"
-                    Tag="Administrateurs">
+                <NavigationViewItem Content="Administrateurs" Tag="Administrateurs">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Contact"/>
+                        <SymbolIcon Symbol="Contact" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
-                <NavigationViewItem
-                    Content="Adhérents"
-                    Tag="Adherents">
+                <NavigationViewItem Content="Adhérents" Tag="Adherents">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="People"/>
+                        <SymbolIcon Symbol="People" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
-                <NavigationViewItem
-                    Content="Activités"
-                    Tag="Activites">
+                <NavigationViewItem Content="Activités" Tag="Activites">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Calendar"/>
+                        <SymbolIcon Symbol="Calendar" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
-                <NavigationViewItem
-                    Content="Séances"
-                    Tag="Seances">
+                <NavigationViewItem Content="Séances" Tag="Seances">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Clock"/>
+                        <SymbolIcon Symbol="Clock" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
             </NavigationView.MenuItems>
 
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem
-                    Content="Déconnexion"
-                    Tag="Logout">
+                <NavigationViewItem Content="Déconnexion" Tag="Logout">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="LeaveChat"/>
+                        <SymbolIcon Symbol="LeaveChat" />
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
             </NavigationView.FooterMenuItems>
 
-            <Frame x:Name="ContentFrame"/>
+            <Frame x:Name="ContentFrame" />
 
         </NavigationView>
 
