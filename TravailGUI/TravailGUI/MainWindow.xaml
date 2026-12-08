@@ -14,58 +14,204 @@
 
     <Grid x:Name="AppTitleBar">
 
+        <!-- IMAGE DE FOND DE LA BARRE GAUCHE -->
+        <Image
+            Width="255"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Stretch"
+            IsHitTestVisible="False"
+            Source="ms-appx:///Assets/image%20fond%20bleu%20barre%20gauche.png"
+            Stretch="UniformToFill" />
+
+        <!-- VOILE BLEU POUR AMELIORER LA LISIBILITE -->
+        <Rectangle
+            Width="255"
+            HorizontalAlignment="Left"
+            Fill="#A612395C"
+            IsHitTestVisible="False" />
+
         <NavigationView
             x:Name="NavView"
+            Background="Transparent"
             Foreground="White"
             IsBackButtonVisible="Collapsed"
-            IsSettingsVisible="True"
+            IsPaneOpen="True"
+            IsPaneToggleButtonVisible="False"
+            IsSettingsVisible="False"
+            OpenPaneLength="255"
             PaneDisplayMode="Left"
             SelectionChanged="NavView_SelectionChanged">
 
+            <!-- PERSONNALISATION DES COULEURS -->
+            <NavigationView.Resources>
+
+                <!-- Fonds transparents pour voir l'image -->
+                <SolidColorBrush
+                    x:Key="NavigationViewExpandedPaneBackground"
+                    Color="Transparent" />
+
+                <SolidColorBrush
+                    x:Key="NavigationViewDefaultPaneBackground"
+                    Color="Transparent" />
+
+                <!-- Couleur des textes -->
+                <SolidColorBrush
+                    x:Key="NavigationViewItemForeground"
+                    Color="White" />
+
+                <SolidColorBrush
+                    x:Key="NavigationViewItemForegroundSelected"
+                    Color="White" />
+
+                <SolidColorBrush
+                    x:Key="NavigationViewItemForegroundPointerOver"
+                    Color="White" />
+
+                <SolidColorBrush
+                    x:Key="NavigationViewItemForegroundSelectedPointerOver"
+                    Color="White" />
+
+                <!-- Fond normal des éléments -->
+                <SolidColorBrush
+                    x:Key="NavigationViewItemBackground"
+                    Color="Transparent" />
+
+                <!-- Effet de survol -->
+                <SolidColorBrush
+                    x:Key="NavigationViewItemBackgroundPointerOver"
+                    Color="#334FC5D5" />
+
+                <!-- Élément sélectionné -->
+                <SolidColorBrush
+                    x:Key="NavigationViewItemBackgroundSelected"
+                    Color="#D9087F91" />
+
+                <SolidColorBrush
+                    x:Key="NavigationViewItemBackgroundSelectedPointerOver"
+                    Color="#E00A91A3" />
+
+            </NavigationView.Resources>
+
+            <!-- EN-TETE AVEC LOGO -->
+            <NavigationView.PaneHeader>
+
+                <Border
+                    Height="190"
+                    Background="#EAF4FB"
+                    BorderBrush="#C5DFEE"
+                    BorderThickness="0,0,0,1">
+
+                    <Grid Padding="15">
+
+                        <!-- Léger dégradé derrière le logo -->
+                        <Border CornerRadius="8">
+                            <Border.Background>
+                                <LinearGradientBrush
+                                    StartPoint="0,0"
+                                    EndPoint="1,1">
+
+                                    <GradientStop
+                                        Offset="0"
+                                        Color="#F5FAFE" />
+
+                                    <GradientStop
+                                        Offset="1"
+                                        Color="#DCEBF8" />
+
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
+
+                        <!-- LOGO TRANSPARENT -->
+                        <Image
+                            Width="165"
+                            Height="145"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Source="ms-appx:///Assets/logo-centre-loisir.png"
+                            Stretch="Uniform" />
+
+                    </Grid>
+
+                </Border>
+
+            </NavigationView.PaneHeader>
+
+            <!-- MENU PRINCIPAL -->
             <NavigationView.MenuItems>
 
-                <NavigationViewItem Content="Tableau de bord" Tag="Dashboard">
+                <NavigationViewItem
+                    Content="Tableau de bord"
+                    Tag="Dashboard">
+
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Home" />
                     </NavigationViewItem.Icon>
+
                 </NavigationViewItem>
 
-                <NavigationViewItemHeader Content="GESTION" />
+                <NavigationViewItemHeader
+                    Content="GESTION"
+                    Foreground="#B9D8E9" />
 
-                <NavigationViewItem Content="Administrateurs" Tag="Administrateurs">
+                <NavigationViewItem
+                    Content="Administrateurs"
+                    Tag="Administrateurs">
+
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Contact" />
                     </NavigationViewItem.Icon>
+
                 </NavigationViewItem>
 
-                <NavigationViewItem Content="Adhérents" Tag="Adherents">
+                <NavigationViewItem
+                    Content="Adhérents"
+                    Tag="Adherents">
+
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="People" />
                     </NavigationViewItem.Icon>
+
                 </NavigationViewItem>
 
-                <NavigationViewItem Content="Activités" Tag="Activites">
+                <NavigationViewItem
+                    Content="Activités"
+                    Tag="Activites">
+
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Calendar" />
                     </NavigationViewItem.Icon>
+
                 </NavigationViewItem>
 
-                <NavigationViewItem Content="Séances" Tag="Seances">
+                <NavigationViewItem
+                    Content="Séances"
+                    Tag="Seances">
+
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Clock" />
                     </NavigationViewItem.Icon>
+
                 </NavigationViewItem>
 
             </NavigationView.MenuItems>
 
+            <!-- DECONNEXION EN BAS -->
             <NavigationView.FooterMenuItems>
-                <NavigationViewItem Content="Déconnexion" Tag="Logout">
+
+                <NavigationViewItem
+                    Content="Déconnexion"
+                    Tag="Logout">
+
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="LeaveChat" />
                     </NavigationViewItem.Icon>
+
                 </NavigationViewItem>
+
             </NavigationView.FooterMenuItems>
 
+            <!-- CONTENU DES PAGES -->
             <Frame x:Name="ContentFrame" />
 
         </NavigationView>

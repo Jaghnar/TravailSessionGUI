@@ -160,5 +160,95 @@ namespace TravailGUI
             await chargerAdherents();
         }
 
+
+        // Méthode pour récupérer les informations d'un adhérent
+        public async Task<Adherents> obtenirAdherent(string num_adherant)
+        {
+            Adherents adherent = null;
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"SELECT *
+                             FROM adherants
+                             WHERE num_adherant = @num_adherant";
+
+            commande.Parameters.AddWithValue("@num_adherant", num_adherant);
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            if (await r.ReadAsync())
+            {
+                adherent = new Adherents
+                {
+                    Num_adherant = r.GetString("num_adherant"),
+                    Nom = r.GetString("nom"),
+                    Prenom = r.GetString("prenom"),
+                    Adresse = r.GetString("adresse"),
+                    Date_naissance = r.GetDateTime("date_naissance"),
+                    Age = r.GetInt32("age")
+                };
+            }
+
+            return adherent;
+        }
+
+
+        // Méthode pour récupérer les activités et les participations d'un adhérent
+        public async Task<List<ActiviteParticipation>> obtenirParticipations(string num_adherant)
+        {
+            List<ActiviteParticipation> listeParticipations = new List<ActiviteParticipation>();
+
+            using MySqlConnection con = new MySqlConnection(connectionString);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = con;
+
+            commande.CommandText = @"SELECT
+                                a.nomActivite AS NomActivite,
+                                t.nomType AS NomType,
+                                s.date AS DateSeance,
+                                s.heure AS HeureSeance,
+                                p.note AS Note
+                            FROM participations p
+                            INNER JOIN seances s
+                                ON p.idSeance = s.idSeance
+                            INNER JOIN activites a
+                                ON s.activite = a.num_activite
+                            INNER JOIN typeActivite t
+                                ON a.idType = t.idType
+                            WHERE p.num_adherant = @num_adherant";
+
+            commande.Parameters.AddWithValue("@num_adherant", num_adherant);
+
+            await con.OpenAsync();
+
+            using var r = await commande.ExecuteReaderAsync();
+
+            while (await r.ReadAsync())
+            {
+                ActiviteParticipation participation = new ActiviteParticipation
+                {
+                    NomActivite = r.GetString("NomActivite"),
+                    NomType = r.GetString("NomType"),
+                    DateSeance = r.GetDateTime("DateSeance"),
+                    HeureSeance = (TimeSpan)r.GetValue(r.GetOrdinal("HeureSeance")),
+
+                    // La note peut être NULL dans la base de données
+                    Note = r.IsDBNull(r.GetOrdinal("Note"))
+                        ? (int?)null
+                        : r.GetInt32("Note")
+                };
+
+                listeParticipations.Add(participation);
+            }
+
+            return listeParticipations;
+        }
+
     }
 }
