@@ -27,7 +27,6 @@ namespace TravailGUI
         public PageAdherents()
         {
             InitializeComponent();
-            ActualiserPermission();
 
             SingletonAdherents adherents = SingletonAdherents.getInstance();
 
@@ -35,8 +34,6 @@ namespace TravailGUI
 
             AfficherAdherents();
         }
-        // 
-        SingletonLogin log = SingletonLogin.getInstance();
 
         //Afficher les adhérents
         private async void AfficherAdherents()
@@ -104,10 +101,6 @@ namespace TravailGUI
         // Méthode pour modifier infos ADH
         private void btnModifier_Click(object sender, RoutedEventArgs e)
         {
-            SingletonLogin log = SingletonLogin.getInstance();
-            if (!log.estConnecte || log.roleUsager != "admin")
-                return;
-
             //Récupérer l'adhérent sélectionné
             Adherents adherent = (Adherents)((Button)sender).Tag;
 
@@ -145,9 +138,6 @@ namespace TravailGUI
         private async  void btnSupprimer_Click(object sender, RoutedEventArgs e)
         {
             Adherents adherent = (Adherents)((Button)sender).Tag;
-            SingletonLogin log = SingletonLogin.getInstance();
-            if (!log.estConnecte || log.roleUsager != "admin")
-                return;
 
             ContentDialog confirmation = new ContentDialog
             {
@@ -209,47 +199,98 @@ namespace TravailGUI
 
         private void btnAjouterAdherent_Click(object sender, RoutedEventArgs e)
         {
-            SingletonLogin log = SingletonLogin.getInstance();
-            if (!log.estConnecte || log.roleUsager != "admin")
-                return;
             Frame.Navigate(typeof(PageAjoutAdherents));
         }
 
-        public Visibility VisibiliteAdmin
+        
+        // =============================================
+        // GESTION RESPONSIVE DES BOUTONS
+        // =============================================
+
+        // Détecte le redimensionnement de la page
+        private void RootPage_SizeChanged(object sender, SizeChangedEventArgs e)
         {
-            get
+            ActualiserAffichageResponsive();
+        }
+
+        // Met à jour l'affichage des boutons
+        private void ActualiserAffichageResponsive()
+        {
+            // Largeur réelle disponible dans la page
+            double largeur = RootPage.ActualWidth;
+
+            // En dessous de 1100 pixels : mode compact
+            bool modeCompact = largeur < 1100;
+
+            // Bouton Ajouter
+            txtAjouterAdherent.Visibility = modeCompact
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+
+            btnAjouterAdherent.Padding = modeCompact
+                ? new Thickness(14, 10, 14, 10)
+                : new Thickness(18, 10, 18, 10);
+
+            // Actualiser les boutons de chaque adhérent affiché
+            AppliquerModeResponsive(lvAdherents, modeCompact);
+        }
+
+        // Applique le mode aux éléments contenus dans la liste
+        private void AppliquerModeResponsive(DependencyObject parent, bool modeCompact)
+        {
+            int nombreEnfants = VisualTreeHelper.GetChildrenCount(parent);
+
+            for (int i = 0; i < nombreEnfants; i++)
             {
-                SingletonLogin log = SingletonLogin.getInstance();
-                return (log.estConnecte && log.roleUsager == "admin")
-                    ? Visibility.Visible
-                    : Visibility.Collapsed;
+                DependencyObject enfant = VisualTreeHelper.GetChild(parent, i);
+
+                if (enfant is FrameworkElement element)
+                {
+                    // Textes des boutons
+                    switch (element.Name)
+                    {
+                        case "txtDetails":
+                        case "txtModifier":
+                        case "txtSupprimer":
+
+                            element.Visibility = modeCompact
+                                ? Visibility.Collapsed
+                                : Visibility.Visible;
+
+                            break;
+                    }
+
+                    // Espacement des boutons
+                    if (element is Button bouton)
+                    {
+                        if (bouton.Name == "btnDetails" ||
+                            bouton.Name == "btnModifier" ||
+                            bouton.Name == "btnSupprimer")
+                        {
+                            bouton.Padding = modeCompact
+                                ? new Thickness(9)
+                                : new Thickness(8, 6, 8, 6);
+                        }
+                    }
+                }
+
+                // Parcourir les éléments enfants
+                AppliquerModeResponsive(enfant, modeCompact);
             }
         }
-        public void ActualiserPermission()
+
+        // Appliquer le mode aux nouveaux adhérents
+        private void lvAdherents_ContainerContentChanging(
+            ListViewBase sender,
+            ContainerContentChangingEventArgs args)
         {
-            SingletonLogin log = SingletonLogin.getInstance();
-            bool estAdmin = log.estConnecte && log.roleUsager == "admin";
+            if (args.InRecycleQueue)
+                return;
 
-            // Masque ou affiche le bouton d'ajout en haut/bas de page
-            btnAjouterAdherent.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
+            bool modeCompact = RootPage.ActualWidth < 1100;
 
-            // Force le rafraîchissement des boutons Modifier/Supprimer dans la liste
-            if (lvAdherents != null && lvAdherents.ItemsSource != null)
-            {
-                var sourceActuelle = lvAdherents.ItemsSource;
-                lvAdherents.ItemsSource = null;
-                lvAdherents.ItemsSource = sourceActuelle;
-            }
-
-           
+            AppliquerModeResponsive(args.ItemContainer, modeCompact);
         }
-
-        protected override void OnNavigatedTo(NavigationEventArgs e)
-        {
-            base.OnNavigatedTo(e);
-            ActualiserPermission();
-        }
-
     }
 }
    

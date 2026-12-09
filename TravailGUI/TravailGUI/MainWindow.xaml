@@ -38,22 +38,6 @@
             <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFFFFF"/>
         </Grid.Resources>
 
-        <!-- IMAGE DE FOND DE LA BARRE GAUCHE -->
-        <Image
-            Width="255"
-            HorizontalAlignment="Left"
-            VerticalAlignment="Stretch"
-            IsHitTestVisible="False"
-            Source="ms-appx:///Assets/image%20fond%20bleu%20barre%20gauche.png"
-            Stretch="UniformToFill" />
-
-        <!-- VOILE BLEU POUR AMELIORER LA LISIBILITE -->
-        <Rectangle
-            Width="255"
-            HorizontalAlignment="Left"
-            Fill="#A612395C"
-            IsHitTestVisible="False" />
-
         <NavigationView
             x:Name="NavView"
             PaneDisplayMode="Left"
@@ -102,9 +86,8 @@
                     Tag="Administrateurs"
                     IsEnabled="False">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Contact" />
+                        <SymbolIcon Symbol="Contact"/>
                     </NavigationViewItem.Icon>
-
                 </NavigationViewItem>
 
                 <NavigationViewItem
@@ -113,9 +96,8 @@
                     Tag="Adherents"
                     IsEnabled="False">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="People" />
+                        <SymbolIcon Symbol="People"/>
                     </NavigationViewItem.Icon>
-
                 </NavigationViewItem>
 
                 <NavigationViewItem
@@ -124,9 +106,8 @@
                     Tag="Activites"
                     IsEnabled="False">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Calendar" />
+                        <SymbolIcon Symbol="Calendar"/>
                     </NavigationViewItem.Icon>
-
                 </NavigationViewItem>
 
                 <NavigationViewItem
@@ -135,9 +116,8 @@
                     Tag="Seances"
                     IsEnabled="False">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Clock" />
+                        <SymbolIcon Symbol="Clock"/>
                     </NavigationViewItem.Icon>
-
                 </NavigationViewItem>
 
             </NavigationView.MenuItems>
@@ -163,9 +143,8 @@
                     Tag="Logout"
                     IsEnabled="False">
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="LeaveChat" />
+                        <SymbolIcon Symbol="LeaveChat"/>
                     </NavigationViewItem.Icon>
-
                 </NavigationViewItem>
 
             </NavigationView.FooterMenuItems>
