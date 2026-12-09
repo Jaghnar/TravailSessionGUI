@@ -6,12 +6,26 @@ namespace TravailGUI
 {
     public class Seance
     {
-        // Adapter les ID selon la BD
-        public string NumSeance { get; set; } = "";
-        public string NumActivite { get; set; } = "";
+        public int IdSeance { get; set; }
+        public int NumActivite { get; set; }
         public string NomActivite { get; set; } = "";
-        public DateTime DateDebut { get; set; }
-        public DateTime DateFin { get; set; }
+        public DateTime Date { get; set; }
+        public TimeSpan Heure { get; set; }
         public int NbPlaces { get; set; }
+        public int NbInscrits { get; set; }
+        public int PlacesDisponibles
+        {
+            get { return NbPlaces - NbInscrits; }
+        }
+
+        public string DateAffichee
+        {
+            get { return Date.ToString("dd/MM/yyyy"); }
+        }
+
+        public string HeureAffichee
+        {
+            get { return Heure.ToString(@"hh\:mm"); }
+        }
     }
 }

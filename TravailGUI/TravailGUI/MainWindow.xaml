@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+
 <Window
     x:Class="TravailGUI.MainWindow"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -8,11 +9,34 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     Title="TravailGUI"
     mc:Ignorable="d">
-    <Window.SystemBackdrop>
-        <MicaBackdrop />
-    </Window.SystemBackdrop>
 
-    <Grid x:Name="AppTitleBar">
+    <Grid x:Name="AppTitleBar" Background="#EAF2F8">
+        <Grid.Resources>
+            <!-- Palette de couleurs tirée de la maquette -->
+            <SolidColorBrush x:Key="BleuNuitBrush" Color="#153653"/>
+            <SolidColorBrush x:Key="TurquoiseBrush" Color="#087E8B"/>
+            <SolidColorBrush x:Key="FondClairBrush" Color="#EAF2F8"/>
+
+            <!-- Surcharge des styles natifs du NavigationView WinUI 3 -->
+            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#153653"/>
+            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#153653"/>
+            <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#EAF2F8"/>
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent"/>
+
+            <!-- Couleurs du texte et des icônes dans le menu -->
+            <SolidColorBrush x:Key="NavigationViewItemForeground" Color="#E2E8F0"/>
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPointerOver" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="NavigationViewItemForegroundDisabled" Color="#64748B"/>
+
+            <!-- Fond des boutons au survol et à la sélection -->
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#1E496E"/>
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#087E8B"/>
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#0A93A2"/>
+
+            <!-- Pilule verticale à gauche de l'élément actif -->
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFFFFF"/>
+        </Grid.Resources>
 
         <!-- IMAGE DE FOND DE LA BARRE GAUCHE -->
         <Image
@@ -32,132 +56,51 @@
 
         <NavigationView
             x:Name="NavView"
-            Background="Transparent"
-            Foreground="White"
-            IsBackButtonVisible="Collapsed"
-            IsPaneOpen="True"
-            IsPaneToggleButtonVisible="False"
-            IsSettingsVisible="False"
-            OpenPaneLength="255"
             PaneDisplayMode="Left"
-            SelectionChanged="NavView_SelectionChanged">
+            OpenPaneLength="240"
+            IsPaneToggleButtonVisible="False"
+            IsBackButtonVisible="Collapsed"
+            IsSettingsVisible="False"
+            ItemInvoked="NavView_ItemInvoked">
 
-            <!-- PERSONNALISATION DES COULEURS -->
-            <NavigationView.Resources>
-
-                <!-- Fonds transparents pour voir l'image -->
-                <SolidColorBrush
-                    x:Key="NavigationViewExpandedPaneBackground"
-                    Color="Transparent" />
-
-                <SolidColorBrush
-                    x:Key="NavigationViewDefaultPaneBackground"
-                    Color="Transparent" />
-
-                <!-- Couleur des textes -->
-                <SolidColorBrush
-                    x:Key="NavigationViewItemForeground"
-                    Color="White" />
-
-                <SolidColorBrush
-                    x:Key="NavigationViewItemForegroundSelected"
-                    Color="White" />
-
-                <SolidColorBrush
-                    x:Key="NavigationViewItemForegroundPointerOver"
-                    Color="White" />
-
-                <SolidColorBrush
-                    x:Key="NavigationViewItemForegroundSelectedPointerOver"
-                    Color="White" />
-
-                <!-- Fond normal des éléments -->
-                <SolidColorBrush
-                    x:Key="NavigationViewItemBackground"
-                    Color="Transparent" />
-
-                <!-- Effet de survol -->
-                <SolidColorBrush
-                    x:Key="NavigationViewItemBackgroundPointerOver"
-                    Color="#334FC5D5" />
-
-                <!-- Élément sélectionné -->
-                <SolidColorBrush
-                    x:Key="NavigationViewItemBackgroundSelected"
-                    Color="#D9087F91" />
-
-                <SolidColorBrush
-                    x:Key="NavigationViewItemBackgroundSelectedPointerOver"
-                    Color="#E00A91A3" />
-
-            </NavigationView.Resources>
-
-            <!-- EN-TETE AVEC LOGO -->
+            <!-- En-tête du menu latéral avec le logo CENTRE LOISIRS -->
             <NavigationView.PaneHeader>
+                <StackPanel Margin="16,24,16,24" HorizontalAlignment="Center" Spacing="8">
+                    <!-- Remplacez ce bloc par <Image Source="ms-appx:///Assets/logo.png" Height="80"/> si vous avez le fichier image -->
+                    <Viewbox Width="72" Height="45">
+                        <Canvas Width="100" Height="60">
+                            <Polygon Points="10,55 38,15 65,55" Fill="#FFFFFF"/>
+                            <Polygon Points="42,55 68,20 92,55" Fill="#CBD5E1"/>
+                            <Path Data="M 5,52 Q 50,32 95,52" Stroke="#087E8B" StrokeThickness="5" Fill="Transparent"/>
+                        </Canvas>
+                    </Viewbox>
 
-                <Border
-                    Height="190"
-                    Background="#EAF4FB"
-                    BorderBrush="#C5DFEE"
-                    BorderThickness="0,0,0,1">
-
-                    <Grid Padding="15">
-
-                        <!-- Léger dégradé derrière le logo -->
-                        <Border CornerRadius="8">
-                            <Border.Background>
-                                <LinearGradientBrush
-                                    StartPoint="0,0"
-                                    EndPoint="1,1">
-
-                                    <GradientStop
-                                        Offset="0"
-                                        Color="#F5FAFE" />
-
-                                    <GradientStop
-                                        Offset="1"
-                                        Color="#DCEBF8" />
-
-                                </LinearGradientBrush>
-                            </Border.Background>
-                        </Border>
-
-                        <!-- LOGO TRANSPARENT -->
-                        <Image
-                            Width="165"
-                            Height="145"
-                            HorizontalAlignment="Center"
-                            VerticalAlignment="Center"
-                            Source="ms-appx:///Assets/logo-centre-loisir.png"
-                            Stretch="Uniform" />
-
-                    </Grid>
-
-                </Border>
-
+                    <TextBlock
+                        Text="CENTRE"
+                        Foreground="White"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        CharacterSpacing="80"
+                        HorizontalAlignment="Center"/>
+                    <TextBlock
+                        Text="LOISIRS"
+                        Foreground="White"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        CharacterSpacing="80"
+                        Margin="0,-8,0,0"
+                        HorizontalAlignment="Center"/>
+                </StackPanel>
             </NavigationView.PaneHeader>
 
-            <!-- MENU PRINCIPAL -->
+            <!-- Éléments principaux de navigation -->
             <NavigationView.MenuItems>
 
                 <NavigationViewItem
-                    Content="Tableau de bord"
-                    Tag="Dashboard">
-
-                    <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="Home" />
-                    </NavigationViewItem.Icon>
-
-                </NavigationViewItem>
-
-                <NavigationViewItemHeader
-                    Content="GESTION"
-                    Foreground="#B9D8E9" />
-
-                <NavigationViewItem
+                    x:Name="navAdmin"
                     Content="Administrateurs"
-                    Tag="Administrateurs">
-
+                    Tag="Administrateurs"
+                    IsEnabled="False">
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Contact" />
                     </NavigationViewItem.Icon>
@@ -165,9 +108,10 @@
                 </NavigationViewItem>
 
                 <NavigationViewItem
+                    x:Name="navAdherents"
                     Content="Adhérents"
-                    Tag="Adherents">
-
+                    Tag="Adherents"
+                    IsEnabled="False">
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="People" />
                     </NavigationViewItem.Icon>
@@ -175,9 +119,10 @@
                 </NavigationViewItem>
 
                 <NavigationViewItem
+                    x:Name="navActivites"
                     Content="Activités"
-                    Tag="Activites">
-
+                    Tag="Activites"
+                    IsEnabled="False">
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Calendar" />
                     </NavigationViewItem.Icon>
@@ -185,9 +130,10 @@
                 </NavigationViewItem>
 
                 <NavigationViewItem
+                    x:Name="navSeances"
                     Content="Séances"
-                    Tag="Seances">
-
+                    Tag="Seances"
+                    IsEnabled="False">
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Clock" />
                     </NavigationViewItem.Icon>
@@ -196,13 +142,26 @@
 
             </NavigationView.MenuItems>
 
-            <!-- DECONNEXION EN BAS -->
+            <!-- Bas du menu latéral (Connexion / Déconnexion) -->
             <NavigationView.FooterMenuItems>
 
-                <NavigationViewItem
-                    Content="Déconnexion"
-                    Tag="Logout">
+                <NavigationViewItemSeparator/>
 
+                <NavigationViewItem
+                    x:Name="navLogin"
+                    Content="Connexion"
+                    Tag="Login"
+                    IsEnabled="True">
+                    <NavigationViewItem.Icon>
+                        <SymbolIcon Symbol="Permissions"/>
+                    </NavigationViewItem.Icon>
+                </NavigationViewItem>
+
+                <NavigationViewItem
+                    x:Name="navLogout"
+                    Content="Déconnexion"
+                    Tag="Logout"
+                    IsEnabled="False">
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="LeaveChat" />
                     </NavigationViewItem.Icon>
@@ -211,10 +170,9 @@
 
             </NavigationView.FooterMenuItems>
 
-            <!-- CONTENU DES PAGES -->
-            <Frame x:Name="ContentFrame" />
+            <!-- Zone d'affichage des pages -->
+            <Frame x:Name="ContentFrame" Background="#EAF2F8"/>
 
         </NavigationView>
-
     </Grid>
 </Window>

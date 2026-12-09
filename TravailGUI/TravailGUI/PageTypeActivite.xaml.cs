@@ -58,10 +58,8 @@ namespace TravailGUI
         private void Vider()
         {
             listeTypes.SelectedItem = null;
-            txtId.IsReadOnly = false;
             txtId.Text = "";
             txtNom.Text = "";
-            errId.Text = "";
             errNom.Text = "";
         }
         private void Selection_Changee(object sender, SelectionChangedEventArgs e)
@@ -70,10 +68,8 @@ namespace TravailGUI
 
             if (type != null)
             {
-                txtId.Text = type.IdType;
-                txtId.IsReadOnly = true;
+                txtId.Text = type.IdType.ToString();
                 txtNom.Text = type.Nom;
-                errId.Text = "";
                 errNom.Text = "";
                 txtMessage.Text = "";
             }
@@ -98,31 +94,30 @@ namespace TravailGUI
             if (!singleton.EstAdmin)
                 return;
 
-            errId.Text = "";
             errNom.Text = "";
             txtMessage.Text = "";
-
-            // Enlever la saisie de l'ID quand il sera automatique (avec le auto increment)
-            if (txtId.Text.Trim() == "" || txtId.Text.Length > 11)
-                errId.Text = "Entrez un identifiant valide.";
 
             if (txtNom.Text.Trim() == "" || txtNom.Text.Length > 255)
                 errNom.Text = "Entrez un nom valide.";
 
-            if (errId.Text != "" || errNom.Text != "")
+            if (errNom.Text != "")
                 return;
 
             try
             {
                 TypeActivite type = new TypeActivite();
-                type.IdType = txtId.Text.Trim();
                 type.Nom = txtNom.Text.Trim();
 
                 if (listeTypes.SelectedItem == null)
+                {
                     singleton.AjouterType(type);
+                }
                 else
+                {
+                    type.IdType = int.Parse(txtId.Text);
                     singleton.ModifierType(type);
-
+                }
+                    
                 ChargerTypes();
                 txtMessage.Text = "Catégorie enregistrée.";
             }

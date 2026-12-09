@@ -21,8 +21,21 @@
                     <TextBlock x:Name="txtType" Foreground="#087E8B" />
                     <TextBlock x:Name="txtPrix" Foreground="#27864A" FontWeight="SemiBold" />
                     <TextBlock x:Name="txtCout" Foreground="#153653" Visibility="Collapsed" />
+                    <TextBlock x:Name="txtMoyenne" Foreground="#153653" />
                     <TextBlock Text="Séances" FontSize="20" FontWeight="SemiBold" Foreground="#153653" />
-                    <TextBlock Text="Les séances ne sont pas encore disponibles." Foreground="#153653" TextWrapping="Wrap" />
+                    <ListView x:Name="listeSeances" SelectionMode="Single">
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Spacing="5">
+                                    <TextBlock Text="{Binding DateAffichee}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding HeureAffichee}" />
+                                    <TextBlock Text="{Binding PlacesDisponibles}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                    <TextBlock x:Name="txtMessage" Foreground="#153653" TextWrapping="Wrap" />
+                    <Button Content="Voir la séance" Click="DetailsSeance_Click" />
                     <Button Content="Retour" Click="Retour_Click" Background="#153653" Foreground="White" />
                 </StackPanel>
             </Border>

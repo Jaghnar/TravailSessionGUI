@@ -11,35 +11,44 @@
     <ScrollViewer>
         <StackPanel Padding="28" Spacing="16">
             <TextBlock Text="Détails de la séance" FontSize="32" FontWeight="SemiBold" Foreground="#153653" />
+
             <Border Background="White" CornerRadius="8" Padding="20">
                 <StackPanel Spacing="8">
-                    <TextBlock x:Name="txtNomActivite" Text="Activité" FontSize="24" FontWeight="SemiBold" Foreground="#153653" />
+                    <TextBlock x:Name="txtNomActivite" FontSize="24" FontWeight="SemiBold" Foreground="#153653" />
+
                     <TextBlock Text="Numéro de la séance" FontWeight="SemiBold" Foreground="#153653" />
-                    <TextBlock x:Name="txtNumero" Text="—" Foreground="#087E8B" />
-                    <TextBlock Text="Date et heure de début" FontWeight="SemiBold" Foreground="#153653" />
-                    <TextBlock x:Name="txtDebut" Text="—" Foreground="#153653" />
-                    <TextBlock Text="Date et heure de fin" FontWeight="SemiBold" Foreground="#153653" />
-                    <TextBlock x:Name="txtFin" Text="—" Foreground="#153653" />
+                    <TextBlock x:Name="txtNumero" Foreground="#087E8B" />
+
+                    <TextBlock Text="Date de la séance" FontWeight="SemiBold" Foreground="#153653" />
+                    <TextBlock x:Name="txtDate" Foreground="#153653" />
+
+                    <TextBlock Text="Heure de la séance" FontWeight="SemiBold" Foreground="#153653" />
+                    <TextBlock x:Name="txtHeure" Foreground="#153653" />
+
                     <TextBlock Text="Places disponibles" FontWeight="SemiBold" Foreground="#153653" />
-                    <TextBlock x:Name="txtPlaces" Text="—" Foreground="#27864A" />
+                    <TextBlock x:Name="txtPlaces" Foreground="#27864A" />
                 </StackPanel>
             </Border>
-            <Border x:Name="panneauParticipants" Background="White" CornerRadius="8" Padding="20">
+
+            <Border x:Name="panneauParticipants" Background="White" CornerRadius="8" Padding="20" Visibility="Collapsed">
                 <StackPanel Spacing="10">
                     <TextBlock Text="Adhérents inscrits" FontSize="20" FontWeight="SemiBold" Foreground="#153653" />
-                    <TextBlock x:Name="txtParticipants" Text="Les participants ne sont pas encore chargés." Foreground="#153653" TextWrapping="Wrap" />
+                    <TextBlock x:Name="txtParticipants" Foreground="#153653" TextWrapping="Wrap" />
+
                     <ListView x:Name="listeParticipants" SelectionMode="None">
                         <ListView.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Padding="8" Spacing="4">
                                     <TextBlock Text="{Binding NumAdherent}" Foreground="#087E8B" />
+
                                     <StackPanel Orientation="Horizontal" Spacing="5">
                                         <TextBlock Text="{Binding Prenom}" Foreground="#153653" FontWeight="SemiBold" />
                                         <TextBlock Text="{Binding Nom}" Foreground="#153653" FontWeight="SemiBold" />
                                     </StackPanel>
+
                                     <StackPanel Orientation="Horizontal" Spacing="5">
                                         <TextBlock Text="Note sur 5 :" Foreground="#153653" />
-                                        <TextBlock Text="{Binding Note}" Foreground="#27864A" />
+                                        <TextBlock Text="{Binding NoteAffichee}" Foreground="#27864A" />
                                     </StackPanel>
                                 </StackPanel>
                             </DataTemplate>
@@ -47,6 +56,8 @@
                     </ListView>
                 </StackPanel>
             </Border>
+
+            <TextBlock x:Name="txtMessage" Foreground="#B42318" TextWrapping="Wrap" />
             <Button Content="Retour" Click="Retour_Click" Background="#153653" Foreground="White" />
         </StackPanel>
     </ScrollViewer>

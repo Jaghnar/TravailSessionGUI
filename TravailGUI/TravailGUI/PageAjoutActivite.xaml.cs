@@ -61,7 +61,6 @@ namespace TravailGUI
             if (!singleton.EstAdmin)
                 return;
 
-            errNumero.Text = "";
             errNom.Text = "";
             errType.Text = "";
             errImage.Text = "";
@@ -72,12 +71,6 @@ namespace TravailGUI
             bool valide = true;
             decimal cout;
             decimal prix;
-
-            if (txtNumero.Text.Trim() == "" || txtNumero.Text.Length > 11)
-            {
-                errNumero.Text = "Entrez un numéro valide.";
-                valide = false;
-            }
 
             if (txtNom.Text.Trim() == "" || txtNom.Text.Length > 255)
             {
@@ -107,10 +100,9 @@ namespace TravailGUI
                 errImage.Text = "Entrez une adresse HTTP ou HTTPS.";
                 valide = false;
             }
-            // double a changer
-            if (!decimal.TryParse(txtCout.Text, out cout) || cout < 0 || cout > 99.99m)
+            if (!decimal.TryParse(txtCout.Text, out cout) || cout < 0 || cout > 99999999.99m)
             {
-                errCout.Text = "Entrez un coût entre 0 et 99,99 $.";
+                errCout.Text = "Entrez un coût valide.";
                 valide = false;
             }
             else if (decimal.Round(cout, 2) != cout)
@@ -118,10 +110,9 @@ namespace TravailGUI
                 errCout.Text = "Maximum deux décimales.";
                 valide = false;
             }
-            // double a changer
-            if (!decimal.TryParse(txtPrix.Text, out prix) || prix < 0 || prix > 99.99m)
+            if (!decimal.TryParse(txtPrix.Text, out prix) || prix < 0 || prix > 99999999.99m)
             {
-                errPrix.Text = "Entrez un prix entre 0 et 99,99 $.";
+                errPrix.Text = "Entrez un prix valide.";
                 valide = false;
             }
             else if (decimal.Round(prix, 2) != prix)
@@ -143,7 +134,6 @@ namespace TravailGUI
 
                 Activite activite = new Activite();
 
-                activite.NumActivite = txtNumero.Text.Trim();
                 activite.Nom = txtNom.Text.Trim();
                 activite.IdType = type.IdType;
                 activite.Image = txtImage.Text.Trim();
