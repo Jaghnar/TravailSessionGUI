@@ -159,7 +159,10 @@ namespace TravailGUI
 
         private void btnRetour_Click(object sender, RoutedEventArgs e)
         {
-            //NavigationHelper.Retour(Frame);
+            if (Frame.CanGoBack)
+                Frame.GoBack();
+            else
+                Frame.Navigate(typeof(PageAdherents));
         }
     }
 }

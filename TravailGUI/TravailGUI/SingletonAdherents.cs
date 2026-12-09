@@ -29,6 +29,9 @@ namespace TravailGUI
             return instance;
         }
 
+        //Proprièté pr prendre la liste des adh converti en ToList D'ADH pour mon CSV
+        public List<Adherents> ListeCSV => listeAdherents.ToList<Adherents>();
+
         //Méthode pr retourner la liste des Adhs
         //Propriété qui retourne la liste des Adhs
         public ObservableCollection<Adherents> ListeAdherents => listeAdherents;
@@ -92,25 +95,23 @@ namespace TravailGUI
             }
         }
 
-        //Méthode pour add un adh ds BD
-        public async Task ajouterAdherent(string num_adherant, string nom, string prenom, string adresse, DateTime date_naissance, int age)
+        // Méthode pour ajouter un adhérent dans la BD
+        public async Task ajouterAdherent(string nom, string prenom, string adresse, DateTime date_naissance)
         {
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
 
             commande.Connection = con;
 
-            commande.CommandText = @"INSERT INTO adherants(num_adherant, nom, prenom, adresse, date_naissance, age)
-                                        VALUES(@num_adherant, @nom, @prenom, @adresse, @date_naissance, @age)";
+            // Requête SQL : le numéro et l'âge sont générés automatiquement par les triggers
+            commande.CommandText = @"INSERT INTO adherants (nom, prenom, adresse, date_naissance)
+                                    VALUES (@nom, @prenom, @adresse, @date_naissance)";
 
             // Ajout des paramètres
-            commande.Parameters.AddWithValue("@num_adherant", num_adherant);
             commande.Parameters.AddWithValue("@nom", nom);
             commande.Parameters.AddWithValue("@prenom", prenom);
             commande.Parameters.AddWithValue("@adresse", adresse);
-            commande.Parameters.AddWithValue("@date_naissance", date_naissance);
-            commande.Parameters.AddWithValue("@age", age);
-
+            commande.Parameters.Add("@date_naissance", MySqlDbType.Date).Value = date_naissance.Date;
 
             // Ouverture de la connexion
             await con.OpenAsync();
@@ -118,20 +119,10 @@ namespace TravailGUI
             // Exécution de la requête
             int i = await commande.ExecuteNonQueryAsync();
 
-            // Si l'ordinateur a bien été ajouté
+            // Si l'adhérent a bien été ajouté, on recharge la liste
             if (i > 0)
             {
-                Adherents adherent = new Adherents
-                {
-                    Num_adherant = num_adherant,
-                    Nom = nom,
-                    Prenom = prenom,
-                    Adresse = adresse,
-                    Date_naissance = date_naissance,
-                    Age = age,
-                };
-
-                listeAdherents.Add(adherent);
+                await chargerAdherents();
             }
         }
 
@@ -249,6 +240,7 @@ namespace TravailGUI
 
             return listeParticipations;
         }
+
 
     }
 }

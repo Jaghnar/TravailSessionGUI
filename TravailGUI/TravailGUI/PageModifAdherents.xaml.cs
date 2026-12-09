@@ -245,5 +245,17 @@ namespace TravailGUI
                 Frame.Navigate(typeof(PageAdherents));
             }
         }
+
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+            if (Frame.CanGoBack)
+            {
+                Frame.GoBack();
+            }
+            else
+            {
+                Frame.Navigate(typeof(PageAdherents));
+            }
+        }
     }
 }

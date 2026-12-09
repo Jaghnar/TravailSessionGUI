@@ -8,80 +8,126 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid Background="#EEF4FA">
-        <ScrollViewer
-            HorizontalScrollBarVisibility="Disabled"
-            HorizontalScrollMode="Disabled"
-            VerticalScrollBarVisibility="Auto"
-            VerticalScrollMode="Enabled"
-            ZoomMode="Disabled">
+    <Grid
+        Padding="20"
+        Background="#EEF4FA"
+        RowDefinitions="Auto,*,Auto"
+        RowSpacing="15">
 
-            <Grid VerticalAlignment="Top">
-                <StackPanel
-                    MaxWidth="850"
-                    Margin="30,25,30,30"
-                    HorizontalAlignment="Center"
-                    Spacing="20">
+        <!--  EN-TÊTE FIXE  -->
+        <Grid
+            Grid.Row="0"
+            Height="145"
+            MaxWidth="850"
+            HorizontalAlignment="Stretch">
 
-                    <!--  En-tête  -->
+            <Border Background="#DCEBF8" CornerRadius="18">
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <!--  BOUTON RETOUR  -->
+                    <Button
+                        Grid.Column="0"
+                        Width="42"
+                        Height="42"
+                        Margin="15,0,0,0"
+                        VerticalAlignment="Center"
+                        Background="#C3E7EF"
+                        BorderThickness="0"
+                        Click="btnBack_Click"
+                        Foreground="#087F91"
+                        ToolTipService.ToolTip="Retour à la page précédente">
+
+                        <FontIcon FontSize="20" Glyph="&#xE72B;" />
+                    </Button>
+
+                    <!--  TITRE  -->
+                    <StackPanel
+                        Grid.Column="1"
+                        Margin="15"
+                        VerticalAlignment="Center"
+                        Spacing="8">
+
+                        <TextBlock
+                            FontSize="12"
+                            FontWeight="Bold"
+                            Foreground="#168C9A"
+                            Text="GESTION DES ADHÉRENTS" />
+
+                        <TextBlock
+                            FontSize="30"
+                            FontWeight="Bold"
+                            Foreground="#17365D"
+                            Text="Modifier un adhérent"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            FontSize="14"
+                            Foreground="#52677F"
+                            Text="Modifiez les informations personnelles de l'adhérent."
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+
+                    <!--  ICÔNE MODIFICATION  -->
                     <Border
-                        MinHeight="145"
-                        Padding="28"
-                        Background="#DCEBF8"
-                        CornerRadius="18">
+                        Grid.Column="2"
+                        Width="90"
+                        Height="90"
+                        Margin="20"
+                        VerticalAlignment="Center"
+                        Background="#C3E7EF"
+                        CornerRadius="50">
 
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-
-                            <StackPanel VerticalAlignment="Center" Spacing="8">
-
-                                <TextBlock
-                                    FontSize="12"
-                                    FontWeight="SemiBold"
-                                    Foreground="#087F91"
-                                    Text="GESTION DES ADHÉRENTS" />
-
-                                <TextBlock
-                                    FontSize="27"
-                                    FontWeight="Bold"
-                                    Foreground="#17365D"
-                                    Text="Modifier un adhérent" />
-
-                                <TextBlock
-                                    FontSize="14"
-                                    Foreground="#718096"
-                                    Text="Modifiez les informations personnelles de l'adhérent."
-                                    TextWrapping="Wrap" />
-                            </StackPanel>
-
-                            <FontIcon
-                                Grid.Column="1"
-                                Margin="15,0,5,0"
-                                VerticalAlignment="Center"
-                                FontSize="42"
-                                Foreground="#168C9A"
-                                Glyph="&#xE70F;" />
-                        </Grid>
+                        <FontIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="42"
+                            Foreground="#087F91"
+                            Glyph="&#xE70F;" />
                     </Border>
 
-                    <!--  Formulaire  -->
-                    <Border
-                        Padding="28"
-                        Background="White"
-                        BorderBrush="#D5E1ED"
-                        BorderThickness="1"
-                        CornerRadius="18">
+                </Grid>
+            </Border>
+        </Grid>
 
-                        <StackPanel Spacing="17">
+        <!--  CARTE DU FORMULAIRE AVEC SCROLLING  -->
+        <Border
+            Grid.Row="1"
+            MaxWidth="850"
+            HorizontalAlignment="Stretch"
+            Background="White"
+            BorderBrush="#D5E1ED"
+            BorderThickness="1"
+            CornerRadius="18">
 
-                            <TextBlock
-                                FontSize="20"
-                                FontWeight="SemiBold"
-                                Foreground="#17365D"
-                                Text="Informations personnelles" />
+            <ScrollViewer
+                x:Name="scrollFormulaire"
+                HorizontalScrollBarVisibility="Disabled"
+                HorizontalScrollMode="Disabled"
+                VerticalScrollBarVisibility="Visible"
+                VerticalScrollMode="Enabled"
+                ZoomMode="Disabled">
+
+                <Grid Padding="30">
+
+                    <StackPanel Spacing="17">
+
+                        <!--  TITRE  -->
+                        <TextBlock
+                            FontSize="22"
+                            FontWeight="Bold"
+                            Foreground="#17365D"
+                            Text="Informations personnelles" />
+
+                        <Rectangle Height="2" Fill="#E4EDF5" />
+
+                        <!--  NUMÉRO D'ADHÉRENT  -->
+                        <StackPanel Spacing="7">
 
                             <TextBlock
                                 FontSize="13"
@@ -91,20 +137,25 @@
 
                             <TextBox
                                 x:Name="tbxNumeroAdherent"
+                                Height="45"
                                 Background="#F1F5F9"
                                 Foreground="#718096"
                                 IsReadOnly="True"
                                 PlaceholderText="Numéro de l'adhérent" />
+                        </StackPanel>
+
+                        <!--  PRÉNOM  -->
+                        <StackPanel Spacing="7">
 
                             <TextBlock
-                                FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="#17365D"
                                 Text="Prénom" />
 
                             <TextBox
                                 x:Name="tbxPrenom"
-                                Height="42"
+                                Height="45"
+                                Padding="12,8"
                                 PlaceholderText="Entrez le prénom" />
 
                             <TextBlock
@@ -112,16 +163,20 @@
                                 FontSize="12"
                                 Foreground="#D93025"
                                 TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <!--  NOM  -->
+                        <StackPanel Spacing="7">
 
                             <TextBlock
-                                FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="#17365D"
                                 Text="Nom" />
 
                             <TextBox
                                 x:Name="tbxNom"
-                                Height="42"
+                                Height="45"
+                                Padding="12,8"
                                 PlaceholderText="Entrez le nom" />
 
                             <TextBlock
@@ -129,17 +184,20 @@
                                 FontSize="12"
                                 Foreground="#D93025"
                                 TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <!--  ADRESSE  -->
+                        <StackPanel Spacing="7">
 
                             <TextBlock
-                                FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="#17365D"
-                                Text="Adresse" />
+                                Text="Adresse complète" />
 
                             <TextBox
                                 x:Name="tbxAdresse"
-                                Height="42"
                                 MinHeight="70"
+                                Padding="12,8"
                                 AcceptsReturn="True"
                                 PlaceholderText="Entrez l'adresse complète"
                                 TextWrapping="Wrap" />
@@ -149,21 +207,24 @@
                                 FontSize="12"
                                 Foreground="#D93025"
                                 TextWrapping="Wrap" />
+                        </StackPanel>
+
+                        <!--  DATE DE NAISSANCE  -->
+                        <StackPanel Spacing="7">
 
                             <TextBlock
-                                FontSize="13"
                                 FontWeight="SemiBold"
                                 Foreground="#17365D"
                                 Text="Date de naissance" />
 
                             <TextBlock
                                 FontSize="13"
-                                FontWeight="SemiBold"
-                                Foreground="#17365D"
+                                Foreground="#718096"
                                 Text="Sélectionnez une date de naissance" />
 
                             <DatePicker
                                 x:Name="dpDateNaissance"
+                                Height="45"
                                 HorizontalAlignment="Stretch"
                                 MaxYear="{x:Bind MaxYear, Mode=OneWay}" />
 
@@ -172,80 +233,90 @@
                                 FontSize="12"
                                 Foreground="#D93025"
                                 TextWrapping="Wrap" />
-
-                            <!--  Information  -->
-                            <Border
-                                Padding="14"
-                                Background="#EDF7FA"
-                                BorderBrush="#C3E7EF"
-                                BorderThickness="1"
-                                CornerRadius="10">
-
-                                <StackPanel Orientation="Horizontal" Spacing="10">
-
-                                    <FontIcon
-                                        FontSize="18"
-                                        Foreground="#087F91"
-                                        Glyph="&#xE946;" />
-
-                                    <TextBlock
-                                        VerticalAlignment="Center"
-                                        FontSize="12"
-                                        Foreground="#17365D"
-                                        Text="L'adhérent doit avoir au moins 18 ans. Son âge sera recalculé automatiquement."
-                                        TextWrapping="Wrap" />
-                                </StackPanel>
-                            </Border>
-
-                            <!--  Chargement  -->
-                            <ProgressRing
-                                x:Name="prRing"
-                                Width="30"
-                                Height="30"
-                                HorizontalAlignment="Center"
-                                IsActive="False" />
-
-                            <!--  Boutons  -->
-                            <Grid Margin="0,8,0,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="*" />
-                                </Grid.ColumnDefinitions>
-
-                                <Button
-                                    x:Name="btnAnnuler"
-                                    Grid.Column="0"
-                                    Height="46"
-                                    Margin="0,0,8,0"
-                                    Background="#E8EEF5"
-                                    Click="btnAnnuler_Click"
-                                    Content="Annuler"
-                                    Foreground="#17365D" />
-
-                                <Button
-                                    x:Name="btnModifier"
-                                    Grid.Column="1"
-                                    Height="46"
-                                    Margin="8,0,0,0"
-                                    Background="#087F91"
-                                    Click="btnModifier_Click"
-                                    Content="Enregistrer les modifications"
-                                    Foreground="White" />
-                            </Grid>
-
                         </StackPanel>
-                    </Border>
 
-                    <!--  Pied de page  -->
-                    <TextBlock
-                        Margin="0,5,0,0"
-                        HorizontalAlignment="Center"
-                        FontSize="11"
-                        Foreground="#8295A9"
-                        Text="CENTRE DE LOISIRS • GESTION DES ADHÉRENTS" />
+                        <!--  INFORMATION  -->
+                        <Border
+                            Padding="15"
+                            Background="#EDF7FA"
+                            BorderBrush="#C3E7EF"
+                            BorderThickness="1"
+                            CornerRadius="10">
 
-                </StackPanel>
-            </Grid>
-        </ScrollViewer>
+                            <StackPanel Orientation="Horizontal" Spacing="12">
+
+                                <FontIcon
+                                    VerticalAlignment="Center"
+                                    FontSize="20"
+                                    Foreground="#168C9A"
+                                    Glyph="&#xE946;" />
+
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="#31566F"
+                                    Text="L'adhérent doit avoir au moins 18 ans. Son âge sera recalculé automatiquement."
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                        </Border>
+
+                        <!--  PROGRESS RING  -->
+                        <ProgressRing
+                            x:Name="prRing"
+                            Width="35"
+                            Height="35"
+                            HorizontalAlignment="Center"
+                            IsActive="False"
+                            Visibility="Collapsed" />
+
+                        <!--  BOUTONS  -->
+                        <Grid Margin="0,8,0,0" ColumnSpacing="15">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <Button
+                                x:Name="btnAnnuler"
+                                Grid.Column="0"
+                                Height="48"
+                                Background="#E8EEF5"
+                                BorderThickness="0"
+                                Click="btnAnnuler_Click"
+                                Content="Annuler"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Foreground="#17365D" />
+
+                            <Button
+                                x:Name="btnModifier"
+                                Grid.Column="1"
+                                Height="48"
+                                Background="#087F91"
+                                BorderThickness="0"
+                                Click="btnModifier_Click"
+                                Content="Enregistrer les modifications"
+                                FontSize="14"
+                                FontWeight="Bold"
+                                Foreground="White" />
+
+                        </Grid>
+
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+        </Border>
+
+        <!--  PIED DE PAGE FIXE  -->
+        <TextBlock
+            Grid.Row="2"
+            Margin="0,0,0,5"
+            HorizontalAlignment="Center"
+            FontSize="11"
+            FontWeight="SemiBold"
+            Foreground="#8295A9"
+            Text="CENTRE DE LOISIRS  •  GESTION DES ADHÉRENTS" />
+
     </Grid>
 </Page>

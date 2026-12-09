@@ -8,165 +8,141 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <!--  GRILLE PRINCIPALE  -->
     <Grid Background="#EEF4FA">
 
-        <!--  DÉFILEMENT DE LA PAGE  -->
+        <!-- DÉFILEMENT DE TOUTE LA PAGE -->
         <ScrollViewer
+            x:Name="scrollPage"
             HorizontalScrollBarVisibility="Disabled"
             VerticalScrollBarVisibility="Auto"
             VerticalScrollMode="Enabled"
             ZoomMode="Disabled">
 
-            <StackPanel Margin="30,25,30,30" Spacing="20">
+            <StackPanel Margin="25,20,25,30" Spacing="20">
 
-                <!--  ======================================  -->
-                <!--  EN-TÊTE DE LA PAGE  -->
-                <!--  ======================================  -->
-
+                <!-- EN-TÊTE -->
                 <Border
-                    MinHeight="160"
-                    Padding="25"
+                    MinHeight="150"
+                    Padding="20"
                     CornerRadius="15">
 
                     <Border.Background>
                         <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-
-                            <GradientStop Offset="0" Color="#E8F4FF" />
-
-                            <GradientStop Offset="0.6" Color="#B9DDF7" />
-
-                            <GradientStop Offset="1" Color="#67ACD8" />
-
+                            <GradientStop Offset="0" Color="#E8F4FF"/>
+                            <GradientStop Offset="0.6" Color="#B9DDF7"/>
+                            <GradientStop Offset="1" Color="#67ACD8"/>
                         </LinearGradientBrush>
                     </Border.Background>
 
-                    <Grid>
-
+                    <Grid ColumnSpacing="15">
                         <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
                         </Grid.ColumnDefinitions>
 
-                        <!--  TITRE ET DESCRIPTION  -->
-                        <StackPanel
+                        <!-- PETIT BOUTON RETOUR -->
+                        <Button
+                            x:Name="btnRetour"
                             Grid.Column="0"
+                            Width="40"
+                            Height="40"
+                            Padding="0"
+                            VerticalAlignment="Top"
+                            Background="#FFFFFF"
+                            BorderThickness="0"
+                            Click="btnRetour_Click"
+                            CornerRadius="20"
+                            ToolTipService.ToolTip="Retour à la liste">
+
+                            <FontIcon
+                                FontSize="17"
+                                Glyph="&#xE72B;"
+                                Foreground="#087F91"/>
+                        </Button>
+
+                        <!-- TITRE -->
+                        <StackPanel
+                            Grid.Column="1"
                             VerticalAlignment="Center"
-                            Spacing="10">
+                            Spacing="9">
 
-                            <!--  FIL D'ARIANE  -->
                             <StackPanel Orientation="Horizontal" Spacing="8">
-
-                                <SymbolIcon Foreground="#52718D" Symbol="Home" />
+                                <SymbolIcon
+                                    Foreground="#52718D"
+                                    Symbol="Home"/>
 
                                 <TextBlock
-                                    FontSize="16"
+                                    FontSize="15"
                                     Foreground="#52718D"
-                                    Text="›" />
-
-                                <TextBlock
-                                    FontSize="13"
-                                    Foreground="#52718D"
-                                    Text="Gestion" />
-
-                                <TextBlock
-                                    FontSize="16"
-                                    Foreground="#52718D"
-                                    Text="›" />
+                                    Text="›"/>
 
                                 <TextBlock
                                     FontSize="13"
                                     Foreground="#52718D"
-                                    Text="Adhérents" />
+                                    Text="Gestion"/>
 
                                 <TextBlock
-                                    FontSize="16"
+                                    FontSize="15"
                                     Foreground="#52718D"
-                                    Text="›" />
+                                    Text="›"/>
+
+                                <TextBlock
+                                    FontSize="13"
+                                    Foreground="#52718D"
+                                    Text="Adhérents"/>
+
+                                <TextBlock
+                                    FontSize="15"
+                                    Foreground="#52718D"
+                                    Text="›"/>
 
                                 <TextBlock
                                     FontSize="13"
                                     FontWeight="SemiBold"
                                     Foreground="#17365D"
-                                    Text="Détails" />
-
+                                    Text="Détails"/>
                             </StackPanel>
 
                             <TextBlock
-                                FontSize="30"
+                                FontSize="28"
                                 FontWeight="Bold"
                                 Foreground="#17365D"
-                                Text="Détails de l'adhérent"
-                                TextWrapping="Wrap" />
+                                Text="Fiche de l'adhérent"
+                                TextWrapping="Wrap"/>
 
                             <TextBlock
-                                FontSize="15"
+                                FontSize="14"
                                 Foreground="#354F6B"
-                                Text="Consultez les informations personnelles et les activités de cet adhérent."
-                                TextWrapping="Wrap" />
-
+                                Text="Consultez les informations personnelles et les participations."
+                                TextWrapping="Wrap"/>
                         </StackPanel>
 
-                        <!--  BOUTONS  -->
-                        <StackPanel
-                            Grid.Column="1"
+                        <!-- MODIFIER -->
+                        <Button
+                            x:Name="btnModifier"
+                            Grid.Column="2"
+                            Height="42"
+                            Padding="13,7"
                             VerticalAlignment="Center"
-                            Spacing="10">
+                            Background="#087F91"
+                            BorderThickness="0"
+                            Click="btnModifier_Click"
+                            CornerRadius="9"
+                            Foreground="White">
 
-                            <!--  MODIFIER  -->
-                            <Button
-                                x:Name="btnModifier"
-                                Height="45"
-                                Padding="15,8"
-                                Background="#087F91"
-                                BorderThickness="0"
-                                Click="btnModifier_Click"
-                                CornerRadius="9"
-                                Foreground="White">
-
-                                <StackPanel Orientation="Horizontal" Spacing="7">
-
-                                    <SymbolIcon Symbol="Edit" />
-
-                                    <TextBlock VerticalAlignment="Center" Text="Modifier" />
-
-                                </StackPanel>
-
-                            </Button>
-
-                            <!--  RETOUR  -->
-                            <Button
-                                x:Name="btnRetour"
-                                Height="45"
-                                Padding="15,8"
-                                Background="White"
-                                BorderBrush="#D5E1ED"
-                                BorderThickness="1"
-                                Click="btnRetour_Click"
-                                CornerRadius="9"
-                                Foreground="#17365D">
-
-                                <StackPanel Orientation="Horizontal" Spacing="7">
-
-                                    <SymbolIcon Symbol="Back" />
-
-                                    <TextBlock VerticalAlignment="Center" Text="Retour à la liste" />
-
-                                </StackPanel>
-
-                            </Button>
-
-                        </StackPanel>
-
+                            <StackPanel Orientation="Horizontal" Spacing="7">
+                                <SymbolIcon Symbol="Edit"/>
+                                <TextBlock
+                                    VerticalAlignment="Center"
+                                    Text="Modifier"/>
+                            </StackPanel>
+                        </Button>
                     </Grid>
-
                 </Border>
 
 
-                <!--  ======================================  -->
-                <!--  INFORMATIONS PERSONNELLES  -->
-                <!--  ======================================  -->
-
+                <!-- INFORMATIONS PERSONNELLES -->
                 <Border
                     Padding="22"
                     Background="White"
@@ -174,9 +150,9 @@
                     BorderThickness="1"
                     CornerRadius="14">
 
-                    <StackPanel Spacing="20">
+                    <StackPanel Spacing="18">
 
-                        <!--  TITRE DE LA CARTE  -->
+                        <!-- TITRE -->
                         <StackPanel Orientation="Horizontal" Spacing="10">
 
                             <Border
@@ -189,40 +165,35 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Foreground="#087F91"
-                                    Symbol="Contact" />
-
+                                    Symbol="Contact"/>
                             </Border>
 
-                            <StackPanel VerticalAlignment="Center">
-
+                            <StackPanel VerticalAlignment="Center" Spacing="2">
                                 <TextBlock
                                     FontSize="19"
                                     FontWeight="Bold"
                                     Foreground="#17365D"
-                                    Text="Informations personnelles" />
+                                    Text="Informations personnelles"/>
 
                                 <TextBlock
                                     FontSize="12"
                                     Foreground="#718096"
-                                    Text="Renseignements de l'adhérent" />
-
+                                    Text="Identité et coordonnées de l'adhérent"/>
                             </StackPanel>
-
                         </StackPanel>
 
-                        <Border Height="1" Background="#E0E8F0" />
+                        <Border Height="1" Background="#E0E8F0"/>
 
-                        <!--  IDENTITÉ DE L'ADHÉRENT  -->
+                        <!-- IDENTITÉ -->
                         <Grid ColumnSpacing="18">
-
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
                             <Border
-                                Width="75"
-                                Height="75"
+                                Width="70"
+                                Height="70"
                                 Background="#D9EFF8"
                                 CornerRadius="40">
 
@@ -230,8 +201,7 @@
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Foreground="#087F91"
-                                    Symbol="Contact" />
-
+                                    Symbol="Contact"/>
                             </Border>
 
                             <StackPanel
@@ -245,87 +215,73 @@
                                     FontWeight="Bold"
                                     Foreground="#17365D"
                                     Text="Prénom Nom"
-                                    TextWrapping="Wrap" />
+                                    TextWrapping="Wrap"/>
 
                                 <TextBlock
                                     x:Name="txtNumeroResume"
                                     FontSize="14"
                                     Foreground="#718096"
-                                    Text="Numéro d'identification" />
-
+                                    Text="Numéro d'identification"/>
                             </StackPanel>
-
                         </Grid>
 
-                        <Border Height="1" Background="#E0E8F0" />
+                        <Border Height="1" Background="#E0E8F0"/>
 
-                        <!--  INFORMATIONS DÉTAILLÉES  -->
+                        <!-- DÉTAILS -->
                         <Grid ColumnSpacing="25" RowSpacing="20">
 
                             <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
 
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
                             </Grid.RowDefinitions>
 
-                            <!--  PRÉNOM  -->
-                            <StackPanel
-                                Grid.Row="0"
-                                Grid.Column="0"
-                                Spacing="7">
-
+                            <!-- PRÉNOM -->
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="7">
                                 <TextBlock
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#718096"
-                                    Text="PRÉNOM" />
+                                    Text="PRÉNOM"/>
 
                                 <TextBlock
                                     x:Name="txtPrenom"
                                     FontSize="15"
                                     FontWeight="SemiBold"
                                     Foreground="#17365D"
-                                    Text="—" />
-
+                                    Text="—"
+                                    TextWrapping="Wrap"/>
                             </StackPanel>
 
-                            <!--  NOM  -->
-                            <StackPanel
-                                Grid.Row="0"
-                                Grid.Column="1"
-                                Spacing="7">
-
+                            <!-- NOM -->
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="7">
                                 <TextBlock
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#718096"
-                                    Text="NOM" />
+                                    Text="NOM"/>
 
                                 <TextBlock
                                     x:Name="txtNom"
                                     FontSize="15"
                                     FontWeight="SemiBold"
                                     Foreground="#17365D"
-                                    Text="—" />
-
+                                    Text="—"
+                                    TextWrapping="Wrap"/>
                             </StackPanel>
 
-                            <!--  NUMÉRO  -->
-                            <StackPanel
-                                Grid.Row="1"
-                                Grid.Column="0"
-                                Spacing="7">
-
+                            <!-- NUMÉRO -->
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="7">
                                 <TextBlock
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#718096"
-                                    Text="N° D'IDENTIFICATION" />
+                                    Text="N° D'IDENTIFICATION"/>
 
                                 <TextBlock
                                     x:Name="txtNumero"
@@ -333,63 +289,48 @@
                                     FontWeight="SemiBold"
                                     Foreground="#17365D"
                                     Text="—"
-                                    TextWrapping="Wrap" />
-
+                                    TextWrapping="Wrap"/>
                             </StackPanel>
 
-                            <!--  ÂGE  -->
-                            <StackPanel
-                                Grid.Row="1"
-                                Grid.Column="1"
-                                Spacing="7">
-
+                            <!-- ÂGE -->
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="7">
                                 <TextBlock
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#718096"
-                                    Text="ÂGE" />
+                                    Text="ÂGE"/>
 
                                 <TextBlock
                                     x:Name="txtAge"
                                     FontSize="15"
                                     FontWeight="SemiBold"
                                     Foreground="#17365D"
-                                    Text="—" />
-
+                                    Text="—"/>
                             </StackPanel>
 
-                            <!--  DATE DE NAISSANCE  -->
-                            <StackPanel
-                                Grid.Row="2"
-                                Grid.Column="0"
-                                Spacing="7">
-
+                            <!-- DATE DE NAISSANCE -->
+                            <StackPanel Grid.Row="2" Grid.Column="0" Spacing="7">
                                 <TextBlock
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#718096"
-                                    Text="DATE DE NAISSANCE" />
+                                    Text="DATE DE NAISSANCE"/>
 
                                 <TextBlock
                                     x:Name="txtDateNaissance"
                                     FontSize="15"
                                     FontWeight="SemiBold"
                                     Foreground="#17365D"
-                                    Text="—" />
-
+                                    Text="—"/>
                             </StackPanel>
 
-                            <!--  ADRESSE  -->
-                            <StackPanel
-                                Grid.Row="2"
-                                Grid.Column="1"
-                                Spacing="7">
-
+                            <!-- ADRESSE -->
+                            <StackPanel Grid.Row="2" Grid.Column="1" Spacing="7">
                                 <TextBlock
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#718096"
-                                    Text="ADRESSE" />
+                                    Text="ADRESSE"/>
 
                                 <TextBlock
                                     x:Name="txtAdresse"
@@ -397,21 +338,14 @@
                                     FontWeight="SemiBold"
                                     Foreground="#17365D"
                                     Text="—"
-                                    TextWrapping="Wrap" />
-
+                                    TextWrapping="Wrap"/>
                             </StackPanel>
-
                         </Grid>
-
                     </StackPanel>
-
                 </Border>
 
 
-                <!--  ======================================  -->
-                <!--  ACTIVITÉS ET PARTICIPATIONS  -->
-                <!--  ======================================  -->
-
+                <!-- ACTIVITÉS ET PARTICIPATIONS -->
                 <Border
                     Background="White"
                     BorderBrush="#D5E1ED"
@@ -419,29 +353,29 @@
                     CornerRadius="14">
 
                     <Grid>
-
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
 
-                        <!--  TITRE DE LA SECTION  -->
+                        <!-- TITRE -->
                         <Border
                             Grid.Row="0"
                             Padding="20"
                             Background="#E6F0FA"
                             CornerRadius="14,14,0,0">
 
-                            <Grid>
-
+                            <Grid ColumnSpacing="10">
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
 
-                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    Spacing="10">
 
                                     <Border
                                         Width="40"
@@ -453,28 +387,24 @@
                                             HorizontalAlignment="Center"
                                             VerticalAlignment="Center"
                                             Foreground="#087F91"
-                                            Symbol="Calendar" />
-
+                                            Symbol="Calendar"/>
                                     </Border>
 
-                                    <StackPanel VerticalAlignment="Center">
-
+                                    <StackPanel VerticalAlignment="Center" Spacing="2">
                                         <TextBlock
                                             FontSize="18"
                                             FontWeight="Bold"
                                             Foreground="#17365D"
-                                            Text="Activités et participations" />
+                                            Text="Activités et participations"/>
 
                                         <TextBlock
                                             FontSize="12"
                                             Foreground="#718096"
-                                            Text="Activités auxquelles participe cet adhérent" />
-
+                                            Text="Séances auxquelles participe cet adhérent"/>
                                     </StackPanel>
-
                                 </StackPanel>
 
-                                <!--  NOMBRE D'ACTIVITÉS  -->
+                                <!-- NOMBRE D'ACTIVITÉS -->
                                 <Border
                                     Grid.Column="1"
                                     Padding="12,6"
@@ -487,143 +417,167 @@
                                         FontSize="13"
                                         FontWeight="SemiBold"
                                         Foreground="#087F91"
-                                        Text="0 activité" />
-
+                                        Text="0 activité"/>
                                 </Border>
-
                             </Grid>
-
                         </Border>
 
-                        <!--  EN-TÊTE DU TABLEAU  -->
+                        <!-- EN-TÊTE DU TABLEAU -->
                         <Border
                             Grid.Row="1"
                             Padding="15,13"
                             Background="#F7FAFD">
 
                             <Grid ColumnSpacing="12">
-
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="1.5*" />
-                                    <ColumnDefinition Width="1.1*" />
-                                    <ColumnDefinition Width="1.3*" />
-                                    <ColumnDefinition Width="1.1*" />
-                                    <ColumnDefinition Width="0.6*" />
+                                    <ColumnDefinition Width="1.5*"/>
+                                    <ColumnDefinition Width="1.1*"/>
+                                    <ColumnDefinition Width="1.3*"/>
+                                    <ColumnDefinition Width="1.1*"/>
+                                    <ColumnDefinition Width="0.9*"/>
                                 </Grid.ColumnDefinitions>
 
                                 <TextBlock
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#52718D"
-                                    Text="ACTIVITÉ" />
+                                    Text="ACTIVITÉ"/>
 
                                 <TextBlock
                                     Grid.Column="1"
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#52718D"
-                                    Text="TYPE" />
+                                    Text="TYPE"/>
 
                                 <TextBlock
                                     Grid.Column="2"
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#52718D"
-                                    Text="DATE" />
+                                    Text="DATE"/>
 
                                 <TextBlock
                                     Grid.Column="3"
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#52718D"
-                                    Text="HEURE" />
+                                    Text="HEURE"/>
 
                                 <TextBlock
                                     Grid.Column="4"
                                     FontSize="11"
                                     FontWeight="Bold"
                                     Foreground="#52718D"
-                                    Text="NOTE" />
-
+                                    Text="NOTE"/>
                             </Grid>
-
                         </Border>
 
-                        <!--  LISTE DES ACTIVITÉS  -->
+                        <!-- LISTE DES PARTICIPATIONS -->
                         <ListView
                             x:Name="lvActivites"
                             Grid.Row="2"
+                            Height="280"
+                            MaxHeight="280"
                             Background="Transparent"
                             BorderThickness="0"
                             IsItemClickEnabled="False"
-                            SelectionMode="None">
+                            SelectionMode="None"
+                            ScrollViewer.VerticalScrollBarVisibility="Auto"
+                            ScrollViewer.VerticalScrollMode="Enabled"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
                             <ListView.ItemTemplate>
-
                                 <DataTemplate>
 
                                     <Grid Padding="8,13" ColumnSpacing="12">
 
                                         <Grid.ColumnDefinitions>
-                                            <ColumnDefinition Width="1.5*" />
-                                            <ColumnDefinition Width="1.1*" />
-                                            <ColumnDefinition Width="1.3*" />
-                                            <ColumnDefinition Width="1.1*" />
-                                            <ColumnDefinition Width="0.6*" />
+                                            <ColumnDefinition Width="1.5*"/>
+                                            <ColumnDefinition Width="1.1*"/>
+                                            <ColumnDefinition Width="1.3*"/>
+                                            <ColumnDefinition Width="1.1*"/>
+                                            <ColumnDefinition Width="0.9*"/>
                                         </Grid.ColumnDefinitions>
 
-                                        <!--  ACTIVITÉ  -->
+                                        <!-- ACTIVITÉ -->
                                         <TextBlock
                                             VerticalAlignment="Center"
                                             FontSize="14"
                                             FontWeight="SemiBold"
                                             Foreground="#17365D"
                                             Text="{Binding NomActivite}"
-                                            TextWrapping="Wrap" />
+                                            TextWrapping="Wrap"/>
 
-                                        <!--  TYPE  -->
-                                        <TextBlock
+                                        <!-- TYPE D'ACTIVITÉ -->
+                                        <Border
                                             Grid.Column="1"
+                                            Padding="7,5"
                                             VerticalAlignment="Center"
-                                            FontSize="13"
-                                            Foreground="#354B63"
-                                            Text="{Binding NomType}"
-                                            TextWrapping="Wrap" />
+                                            HorizontalAlignment="Left"
+                                            Background="#D9EFF8"
+                                            CornerRadius="8">
 
-                                        <!--  DATE  -->
+                                            <TextBlock
+                                                FontSize="12"
+                                                FontWeight="SemiBold"
+                                                Foreground="#087F91"
+                                                Text="{Binding NomType}"
+                                                TextWrapping="Wrap"/>
+                                        </Border>
+
+                                        <!-- DATE -->
                                         <TextBlock
                                             Grid.Column="2"
                                             VerticalAlignment="Center"
                                             FontSize="13"
                                             Foreground="#354B63"
-                                            Text="{Binding DateSeance}" />
+                                            Text="{Binding DateSeance}"
+                                            TextWrapping="Wrap"/>
 
-                                        <!--  HEURE  -->
+                                        <!-- HEURE -->
                                         <TextBlock
                                             Grid.Column="3"
                                             VerticalAlignment="Center"
                                             FontSize="13"
                                             Foreground="#354B63"
-                                            Text="{Binding HeureSeance}" />
+                                            Text="{Binding HeureSeance}"
+                                            TextWrapping="Wrap"/>
 
-                                        <!--  NOTE  -->
-                                        <TextBlock
+                                        <!-- NOTE -->
+                                        <Border
                                             Grid.Column="4"
+                                            Padding="7,5"
                                             VerticalAlignment="Center"
-                                            FontSize="13"
-                                            FontWeight="SemiBold"
-                                            Foreground="#087F91"
-                                            Text="{Binding Note}" />
+                                            HorizontalAlignment="Left"
+                                            Background="#FFF3D6"
+                                            CornerRadius="8">
+
+                                            <StackPanel
+                                                Orientation="Horizontal"
+                                                Spacing="4">
+
+                                                <TextBlock
+                                                    Text="★"
+                                                    FontSize="14"
+                                                    Foreground="#D99A20"
+                                                    VerticalAlignment="Center"/>
+
+                                                <TextBlock
+                                                    FontSize="12"
+                                                    FontWeight="SemiBold"
+                                                    Foreground="#805B16"
+                                                    Text="{Binding Note, TargetNullValue='Non noté'}"
+                                                    VerticalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Border>
 
                                     </Grid>
-
                                 </DataTemplate>
-
                             </ListView.ItemTemplate>
-
                         </ListView>
 
-                        <!--  MESSAGE SI AUCUNE ACTIVITÉ  -->
+                        <!-- AUCUNE ACTIVITÉ -->
                         <Border
                             x:Name="pnlAucuneActivite"
                             Grid.Row="2"
@@ -638,7 +592,7 @@
                                 <SymbolIcon
                                     HorizontalAlignment="Center"
                                     Foreground="#8295A9"
-                                    Symbol="Calendar" />
+                                    Symbol="Calendar"/>
 
                                 <TextBlock
                                     x:Name="txtAucuneActivite"
@@ -646,13 +600,11 @@
                                     Foreground="#718096"
                                     Text="Cet adhérent ne participe actuellement à aucune activité."
                                     TextAlignment="Center"
-                                    TextWrapping="Wrap" />
-
+                                    TextWrapping="Wrap"/>
                             </StackPanel>
-
                         </Border>
 
-                        <!--  BAS DE LA CARTE  -->
+                        <!-- BAS DE LA CARTE -->
                         <Border
                             Grid.Row="3"
                             Padding="18"
@@ -663,17 +615,13 @@
                                 HorizontalAlignment="Center"
                                 FontSize="12"
                                 Foreground="#718096"
-                                Text="CENTRE DE LOISIRS • GESTION DES ADHÉRENTS" />
-
+                                Text="CENTRE DE LOISIRS • GESTION DES ADHÉRENTS"/>
                         </Border>
 
                     </Grid>
-
                 </Border>
 
             </StackPanel>
-
         </ScrollViewer>
-
     </Grid>
 </Page>

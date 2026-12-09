@@ -27,6 +27,7 @@ namespace TravailGUI
         public PageAjoutAdherents()
         {
             InitializeComponent();
+
         }
 
         public DateTimeOffset MaxDate => DateTimeOffset.Now;
@@ -83,7 +84,6 @@ namespace TravailGUI
         private async void btnAjouter_Click(object sender, RoutedEventArgs e)
         {
             // On efface les anciens messages d'erreur
-            lblErreurNumero.Text = "";
             lblErreurNom.Text = "";
             lblErreurPrenom.Text = "";
             lblErreurAdresse.Text = "";
@@ -92,7 +92,6 @@ namespace TravailGUI
             bool valide = true;
 
             // On récupère les valeurs saisies
-            string numero = tbxNumeroAdherent.Text.Trim();
             string nom = tbxNom.Text.Trim();
             string prenom = tbxPrenom.Text.Trim();
             string adresse = tbxAdresse.Text.Trim();
@@ -102,19 +101,7 @@ namespace TravailGUI
 
             string regexAdresse = @"^\d{1,6}\s+[\p{L}\p{M}][\p{L}\p{M}0-9 .'’\-]*,\s*[\p{L}\p{M}][\p{L}\p{M}'’\- ]*$";
 
-            // Validation du numéro d'adhérent
-            if (string.IsNullOrWhiteSpace(numero))
-            {
-                lblErreurNumero.Text = "Le numéro d'adhérent est obligatoire.";
-                valide = false;
-            }
-            else if (!System.Text.RegularExpressions.Regex.IsMatch(
-                         numero, @"^ADH-\d{5}$"))
-            {
-                lblErreurNumero.Text = "Format attendu : ADH-00001 (en Majuscule).";
-                valide = false;
-            }
-
+   
             // Validation du nom
             if (string.IsNullOrWhiteSpace(nom))
             {
@@ -192,28 +179,19 @@ namespace TravailGUI
             // Formater l'adresse et la ville
             adresse = FormaterAdresse(adresse);
 
-            // Calcul automatique de l'âge
-            int age = DateTime.Today.Year - dateNaissance.Year;
-
-            if (dateNaissance.Date > DateTime.Today.AddYears(-age))
-            {
-                age--;
-            }
+            
 
             try
             {
                 // On ajoute l'adhérent dans la base de données
                 await SingletonAdherents.getInstance().ajouterAdherent(
-                    numero,
                     nom,
                     prenom,
                     adresse,
-                    dateNaissance,
-                    age
+                    dateNaissance
                 );
 
                 // On vide les champs après l'ajout réussi
-                tbxNumeroAdherent.Text = "";
                 tbxNom.Text = "";
                 tbxPrenom.Text = "";
                 tbxAdresse.Text = "";
@@ -276,9 +254,20 @@ namespace TravailGUI
 
         }
 
+        private void btnBack_Click(object sender, RoutedEventArgs e)
+        {
+            //Retourner à la page précédente
+            if (Frame.CanGoBack)
+            {
+                Frame.GoBack();
+            }
+            else
+            {
+                //Si aucune page précédente n'est disponible
+                Frame.Navigate(typeof(PageAdherents));
+            }
 
-
-        
-
+           
+        }
     }
 }
