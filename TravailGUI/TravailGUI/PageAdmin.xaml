@@ -144,6 +144,16 @@
                         x:Name="txtMotDePasse"
                         PlaceholderText="Mot de passe"
                         Height="42"/>
+                    
+                    <TextBlock
+                         Text="Confirmez le mot de passe"
+                         FontWeight="SemiBold"
+                         Foreground="#454B60"/>
+
+                    <PasswordBox
+                         x:Name="txtConfMotDePasse"
+                         PlaceholderText="Mot de passe"
+                         Height="42"/>
 
                     <Button
                         Content="Ajouter l'administrateur"

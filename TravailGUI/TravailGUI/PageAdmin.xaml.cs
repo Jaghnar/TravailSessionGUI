@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml.Data;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
+using MySqlX.XDevAPI.Common;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -33,9 +34,20 @@ namespace TravailGUI
 
         private void Button_Click_Ajout(object sender, RoutedEventArgs e)
         {
-
+            if (Validation())
+            {
+                Administrateur admin = new Administrateur()
+                {
+                    nomUtilisateur = txtNomUtilisateur.Text,
+                    motDePasse = txtMotDePasse.Password,
+                }
+                ;
+            }
         }
 
-        
+        private bool Validation()
+        {
+            return true;
+        }
     }
 }
