@@ -20,6 +20,7 @@
     <None Remove="PageAdherents.xaml" />
     <None Remove="PageAdmin.xaml" />
     <None Remove="PageSeances.xaml" />
+    <None Remove="UserLoginDialog.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -59,6 +60,12 @@
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="*" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="UserLoginDialog.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="PageSeances.xaml">

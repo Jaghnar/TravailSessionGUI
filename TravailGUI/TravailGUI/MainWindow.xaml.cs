@@ -19,30 +19,65 @@ namespace TravailGUI
     /// </summary>
     public sealed partial class MainWindow : Window
     {
+        SingletonLogin log;
         public MainWindow()
         {
             InitializeComponent();
+            GestionFenetre.FenetrePrincipale = this;
 
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
-
             AppWindow.SetIcon("Assets/AppIcon.ico");
-
-            // Navigate the root frame to the main page on startup.
-            ContentFrame.Navigate(typeof(MainPage));
+            log = SingletonLogin.getInstance();
+            ActualiserPermission();
+            ContentFrame.Navigate(typeof(PageActivites));
         }
 
-        private void NavView_SelectionChanged(NavigationView sender,NavigationViewSelectionChangedEventArgs args)
-        {
-            if (args.SelectedItemContainer is NavigationViewItem item)
+        private void ActualiserPermission()
+        { 
+
+            if (!log.estConnecte)
             {
-                switch(item.Tag)
+                navAdmin.IsEnabled = false;
+                navAdherents.IsEnabled = false;
+                navActivites.IsEnabled = false;
+                navSeances.IsEnabled = false;
+                navLogin.IsEnabled = true;
+                navLogout.IsEnabled = false;
+            }
+            else if (log.roleUsager == "admin")
+            {
+                navAdmin.IsEnabled = true;
+                navAdherents.IsEnabled = true;
+                navActivites.IsEnabled = true;
+                navSeances.IsEnabled = true;
+                navLogin.IsEnabled = false;
+                navLogout.IsEnabled = true;
+            }
+            else if (log.roleUsager == "adherant")
+            {
+                navAdmin.IsEnabled = false;
+                navAdherents.IsEnabled = true;
+                navActivites.IsEnabled = true;
+                navSeances.IsEnabled = true;
+                navLogin.IsEnabled = false;
+                navLogout.IsEnabled = true;
+            }
+
+
+        }
+
+        private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
+        {
+            if (args.InvokedItemContainer is NavigationViewItem item)
+            {
+                switch (item.Tag)
                 {
                     case "Administrateurs":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdmin))
                         {
                             ContentFrame.Navigate(typeof(PageAdmin));
-                        } 
+                        }
                         break;
                     case "Adherents":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdherents))
@@ -62,8 +97,54 @@ namespace TravailGUI
                             ContentFrame.Navigate(typeof(PageSeances));
                         }
                         break;
+                    case "Login":
+                        login();
+                        break;
+                    case "Logout":         
+                        logout();
+                        break;
                 }
+
             }
         }
+
+        public async void login()
+        {
+            UserLoginDialog dialog = new UserLoginDialog();
+
+            dialog.XamlRoot = NavView.XamlRoot;
+            dialog.DefaultButton = ContentDialogButton.Close;
+
+            ContentDialogResult resultat = await dialog.ShowAsync();
+            if (resultat == ContentDialogResult.Primary)
+            {
+                ActualiserPermission();
+            }
+        }
+         public async void logout()
+        {
+            ContentDialog confirmation = new ContentDialog
+            {
+                Title = "Confirmer la déconnexion",
+                Content = "Voulez-vous vraiment vous déconnecter ?",
+                PrimaryButtonText = "Oui, me déconnecter",
+                CloseButtonText = "Annuler",
+                DefaultButton = ContentDialogButton.Primary,
+                XamlRoot = this.Content.XamlRoot
+            };
+
+            ContentDialogResult resultat = await confirmation.ShowAsync();
+            if (resultat == ContentDialogResult.Primary)
+            {
+                log.Deconnecter();
+
+                ActualiserPermission();
+
+                ContentFrame.Content = null;
+                NavView.SelectedItem = null;
+            }
+        }
+
+        
     }
 }
