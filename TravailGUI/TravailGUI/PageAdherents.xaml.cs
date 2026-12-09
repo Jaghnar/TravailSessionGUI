@@ -27,6 +27,7 @@ namespace TravailGUI
         public PageAdherents()
         {
             InitializeComponent();
+            ActualiserPermission();
 
             SingletonAdherents adherents = SingletonAdherents.getInstance();
 
@@ -34,6 +35,8 @@ namespace TravailGUI
 
             AfficherAdherents();
         }
+        // 
+        SingletonLogin log = SingletonLogin.getInstance();
 
         //Afficher les adhérents
         private async void AfficherAdherents()
@@ -101,6 +104,10 @@ namespace TravailGUI
         // Méthode pour modifier infos ADH
         private void btnModifier_Click(object sender, RoutedEventArgs e)
         {
+            SingletonLogin log = SingletonLogin.getInstance();
+            if (!log.estConnecte || log.roleUsager != "admin")
+                return;
+
             //Récupérer l'adhérent sélectionné
             Adherents adherent = (Adherents)((Button)sender).Tag;
 
@@ -138,6 +145,9 @@ namespace TravailGUI
         private async  void btnSupprimer_Click(object sender, RoutedEventArgs e)
         {
             Adherents adherent = (Adherents)((Button)sender).Tag;
+            SingletonLogin log = SingletonLogin.getInstance();
+            if (!log.estConnecte || log.roleUsager != "admin")
+                return;
 
             ContentDialog confirmation = new ContentDialog
             {
@@ -199,8 +209,47 @@ namespace TravailGUI
 
         private void btnAjouterAdherent_Click(object sender, RoutedEventArgs e)
         {
+            SingletonLogin log = SingletonLogin.getInstance();
+            if (!log.estConnecte || log.roleUsager != "admin")
+                return;
             Frame.Navigate(typeof(PageAjoutAdherents));
         }
+
+        public Visibility VisibiliteAdmin
+        {
+            get
+            {
+                SingletonLogin log = SingletonLogin.getInstance();
+                return (log.estConnecte && log.roleUsager == "admin")
+                    ? Visibility.Visible
+                    : Visibility.Collapsed;
+            }
+        }
+        public void ActualiserPermission()
+        {
+            SingletonLogin log = SingletonLogin.getInstance();
+            bool estAdmin = log.estConnecte && log.roleUsager == "admin";
+
+            // Masque ou affiche le bouton d'ajout en haut/bas de page
+            btnAjouterAdherent.Visibility = estAdmin ? Visibility.Visible : Visibility.Collapsed;
+
+            // Force le rafraîchissement des boutons Modifier/Supprimer dans la liste
+            if (lvAdherents != null && lvAdherents.ItemsSource != null)
+            {
+                var sourceActuelle = lvAdherents.ItemsSource;
+                lvAdherents.ItemsSource = null;
+                lvAdherents.ItemsSource = sourceActuelle;
+            }
+
+           
+        }
+
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            base.OnNavigatedTo(e);
+            ActualiserPermission();
+        }
+
     }
 }
    

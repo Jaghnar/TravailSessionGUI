@@ -69,7 +69,14 @@ namespace TravailGUI
             if (ContentFrame.Content is PageActivites pageAct)
             {
                 pageAct.ActualiserPermission();
-
+            }
+            else if (ContentFrame.Content is PageSeances pageSea)
+            {
+                pageSea.ActualiserPermission();
+            }
+            else if (ContentFrame.Content is PageAdherents pageAdh)
+            {
+                pageAdh.ActualiserPermission();
             }
         }
 
@@ -79,15 +86,9 @@ namespace TravailGUI
             {
                 switch (item.Tag)
                 {
-                    case "Dashboard":
-                        if (ContentFrame.CurrentSourcePageType != typeof(MainPage))
-                            ContentFrame.Navigate(typeof(MainPage));
-                        break;
-
                     case "Administrateurs":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdmin))
                             ContentFrame.Navigate(typeof(PageAdmin));
-                        }
                         break;
 
                     case "Adherents":
@@ -105,9 +106,7 @@ namespace TravailGUI
                             ContentFrame.Navigate(typeof(PageSeances));
                         break;
 
-                    case "Logout":
-                        // On ajoutera ici la navigation vers la page de connexion.
-                        break;
+                   
                     case "Login":
                         login();
                         break;
@@ -148,11 +147,13 @@ namespace TravailGUI
             if (resultat == ContentDialogResult.Primary)
             {
                 log.Deconnecter();
-
                 ActualiserPermission();
 
-                ContentFrame.Content = null;
+                ContentFrame.Navigate(typeof(PageActivites));
+                ContentFrame.BackStack.Clear();
+
                 NavView.SelectedItem = null;
+                
             }
         }
 

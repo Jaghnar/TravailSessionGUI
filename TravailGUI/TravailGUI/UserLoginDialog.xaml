@@ -9,7 +9,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
-
+    RequestedTheme="Light"
     Title="Authentification"
     PrimaryButtonText="Se connecter"
     CloseButtonText="Annuler"
@@ -18,20 +18,42 @@
     PrimaryButtonClick="ContentDialog_PrimaryButtonClick"
     Closing="ContentDialog_Closing">
 
-    <StackPanel Spacing="18" Padding="10">
+    <ContentDialog.Resources>
+        <!-- Fond et bordure de la boîte de dialogue -->
+        <SolidColorBrush x:Key="ContentDialogBackground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="ContentDialogTopOverlay" Color="#EAF2F8"/>
+        <SolidColorBrush x:Key="ContentDialogBorderBrush" Color="#D5E3EE"/>
+        <SolidColorBrush x:Key="ContentDialogForeground" Color="#153653"/>
+
+        <!-- Champs de saisie et RadioButtons en Turquoise -->
+        <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#087E8B"/>
+        <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStroke" Color="#087E8B"/>
+        <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedStrokePointerOver" Color="#0A93A2"/>
+        <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFill" Color="#087E8B"/>
+        <SolidColorBrush x:Key="RadioButtonOuterEllipseCheckedFillPointerOver" Color="#0A93A2"/>
+
+        <!-- Bouton principal ("Se connecter") en Turquoise -->
+        <SolidColorBrush x:Key="AccentButtonBackground" Color="#087E8B"/>
+        <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="#0A93A2"/>
+        <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="#066772"/>
+        <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF"/>
+    </ContentDialog.Resources>
+
+    <StackPanel Spacing="16" Padding="4,8,4,4">
 
         <!-- En-tête -->
-        <StackPanel Spacing="5">
+        <StackPanel Spacing="4">
             <TextBlock
                 Text="Bienvenue"
                 FontSize="26"
                 FontWeight="Bold"
-                Foreground="#F5F3FF"/>
+                Foreground="#153653"/>
 
             <TextBlock
                 Text="Sélectionnez votre type de compte pour continuer."
                 FontSize="13"
-                Foreground="#A1A1AA"
+                Foreground="#4A607A"
                 TextWrapping="Wrap"/>
         </StackPanel>
 
@@ -39,8 +61,8 @@
         <TextBlock
             Text="TYPE DE COMPTE"
             FontSize="11"
-            FontWeight="SemiBold"
-            Foreground="#A78BFA"
+            FontWeight="Bold"
+            Foreground="#087E8B"
             CharacterSpacing="100"/>
 
         <RadioButtons
@@ -54,26 +76,28 @@
                 <RadioButton
                     x:Name="rb_admin"
                     Tag="admin"
-                    Margin="0,5"
-                    Padding="12"
+                    Margin="0,4"
+                    Padding="12,10"
                     GroupName="Role">
 
                     <StackPanel Orientation="Horizontal" Spacing="12">
-                        <FontIcon
-                            Glyph="&#xE77B;"
-                            FontSize="22"
-                            Foreground="#A78BFA"/>
+                        <Border Background="#EAF2F8" Width="38" Height="38" CornerRadius="19">
+                            <FontIcon
+                                Glyph="&#xE77B;"
+                                FontSize="18"
+                                Foreground="#087E8B"/>
+                        </Border>
 
-                        <StackPanel Spacing="2">
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
                             <TextBlock
                                 Text="Administrateur"
                                 FontWeight="SemiBold"
-                                Foreground="#F5F3FF"/>
+                                Foreground="#153653"/>
 
                             <TextBlock
                                 Text="Accès à la gestion du système"
                                 FontSize="12"
-                                Foreground="#A1A1AA"/>
+                                Foreground="#4A607A"/>
                         </StackPanel>
                     </StackPanel>
                 </RadioButton>
@@ -81,26 +105,28 @@
                 <RadioButton
                     x:Name="rb_adherent"
                     Tag="adherent"
-                    Margin="0,5"
-                    Padding="12"
+                    Margin="0,4"
+                    Padding="12,10"
                     GroupName="Role">
 
                     <StackPanel Orientation="Horizontal" Spacing="12">
-                        <FontIcon
-                            Glyph="&#xE716;"
-                            FontSize="22"
-                            Foreground="#A78BFA"/>
+                        <Border Background="#EAF2F8" Width="38" Height="38" CornerRadius="19">
+                            <FontIcon
+                                Glyph="&#xE716;"
+                                FontSize="18"
+                                Foreground="#087E8B"/>
+                        </Border>
 
-                        <StackPanel Spacing="2">
+                        <StackPanel Spacing="2" VerticalAlignment="Center">
                             <TextBlock
                                 Text="Adhérent"
                                 FontWeight="SemiBold"
-                                Foreground="#F5F3FF"/>
+                                Foreground="#153653"/>
 
                             <TextBlock
                                 Text="Accès à votre espace adhérent"
                                 FontSize="12"
-                                Foreground="#A1A1AA"/>
+                                Foreground="#4A607A"/>
                         </StackPanel>
                     </StackPanel>
                 </RadioButton>
@@ -109,27 +135,28 @@
         </RadioButtons>
 
         <!-- Identifiant -->
-        <StackPanel Spacing="7">
+        <StackPanel Spacing="6">
 
             <TextBlock
                 x:Name="lbl_identifiant"
                 Text="Nom d'utilisateur"
                 FontWeight="SemiBold"
-                Foreground="#E4E4E7"/>
+                FontSize="13"
+                Foreground="#153653"/>
 
             <TextBox
                 x:Name="tbx_user"
                 PlaceholderText="Entrez votre nom d'utilisateur"
-                Height="42"
-                Padding="10"
+               
+                Padding="12,10"
                 CornerRadius="8"/>
 
             <!-- Erreur identifiant -->
             <TextBlock
                 x:Name="lbl_erreur_user"
-                Foreground="#F87171"
+                Foreground="#DC2626"
                 FontSize="12"
-                Margin="5,2,0,0"
+                Margin="4,2,0,0"
                 TextWrapping="Wrap"
                 Visibility="Collapsed"/>
 
@@ -138,26 +165,27 @@
         <!-- Mot de passe -->
         <StackPanel
             x:Name="pnl_password"
-            Spacing="7">
+            Spacing="6">
 
             <TextBlock
                 Text="Mot de passe"
                 FontWeight="SemiBold"
-                Foreground="#E4E4E7"/>
+                FontSize="13"
+                Foreground="#153653"/>
 
             <PasswordBox
                 x:Name="pwd_user"
                 PlaceholderText="Entrez votre mot de passe"
-                Height="42"
-                Padding="10"
+                
+                Padding="12,10"
                 CornerRadius="8"/>
 
             <!-- Erreur mot de passe -->
             <TextBlock
                 x:Name="lbl_erreur_pwd"
-                Foreground="#F87171"
+                Foreground="#DC2626"
                 FontSize="12"
-                Margin="5,2,0,0"
+                Margin="4,2,0,0"
                 TextWrapping="Wrap"
                 Visibility="Collapsed"/>
 
@@ -167,7 +195,7 @@
         <TextBlock
             x:Name="lbl_erreur"
             Text=""
-            Foreground="#F87171"
+            Foreground="#DC2626"
             FontSize="12"
             TextWrapping="Wrap"
             Visibility="Collapsed"/>
@@ -175,3 +203,4 @@
     </StackPanel>
 
 </ContentDialog>
+
