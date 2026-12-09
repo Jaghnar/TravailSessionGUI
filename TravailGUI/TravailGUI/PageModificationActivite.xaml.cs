@@ -49,7 +49,7 @@ namespace TravailGUI
 
             try
             {
-                txtNumero.Text = activite.NumActivite;
+                txtNumero.Text = activite.NumActivite.ToString();
                 txtNom.Text = activite.Nom;
                 txtImage.Text = activite.Image;
                 txtCout.Text = activite.CoutOrganisation.ToString("0.00");
@@ -85,7 +85,6 @@ namespace TravailGUI
             if (!singleton.EstAdmin)
                 return;
 
-            errNumero.Text = "";
             errNom.Text = "";
             errType.Text = "";
             errImage.Text = "";
@@ -96,12 +95,6 @@ namespace TravailGUI
             bool valide = true;
             decimal cout;
             decimal prix;
-
-            if (txtNumero.Text.Trim() == "" || txtNumero.Text.Length > 11)
-            {
-                errNumero.Text = "Numéro invalide.";
-                valide = false;
-            }
 
             if (txtNom.Text.Trim() == "" || txtNom.Text.Length > 255)
             {
@@ -133,10 +126,9 @@ namespace TravailGUI
                 valide = false;
             }
 
-            // Changer limite quand BD change
-            if (!decimal.TryParse(txtCout.Text, out cout) || cout < 0 || cout > 99.99m)
+            if (!decimal.TryParse(txtCout.Text, out cout) || cout < 0 || cout > 99999999.99m)
             {
-                errCout.Text = "Entrez un coût entre 0 et 99,99 $.";
+                errCout.Text = "Entrez un coût valide.";
                 valide = false;
             }
             else if (decimal.Round(cout, 2) != cout)
@@ -145,9 +137,9 @@ namespace TravailGUI
                 valide = false;
             }
 
-            if (!decimal.TryParse(txtPrix.Text, out prix) || prix < 0 || prix > 99.99m)
+            if (!decimal.TryParse(txtPrix.Text, out prix) || prix < 0 || prix > 99999999.99m)
             {
-                errPrix.Text = "Entrez un prix entre 0 et 99,99 $.";
+                errPrix.Text = "Entrez un prix valide.";
                 valide = false;
             }
             else if (decimal.Round(prix, 2) != prix)
@@ -162,8 +154,7 @@ namespace TravailGUI
             try
             {
                 Activite activite = new Activite();
-                // Adapter quand BD = int
-                activite.NumActivite = txtNumero.Text.Trim();
+                activite.NumActivite = int.Parse(txtNumero.Text);
                 activite.Nom = txtNom.Text.Trim();
                 activite.IdType = type.IdType;
                 activite.Image = txtImage.Text.Trim();

@@ -13,8 +13,6 @@
             <TextBlock Text="Ajouter une activité" FontSize="32" FontWeight="SemiBold" Foreground="#153653" />
             <Border Background="White" CornerRadius="8" Padding="20" MaxWidth="650" HorizontalAlignment="Left" MinWidth="420">
                 <StackPanel Spacing="7">
-                    <TextBox x:Name="txtNumero" Header="Numéro de l’activité" MaxLength="11" />
-                    <TextBlock x:Name="errNumero" Foreground="#B42318" TextWrapping="Wrap" />
                     <TextBox x:Name="txtNom" Header="Nom" MaxLength="255" />
                     <TextBlock x:Name="errNom" Foreground="#B42318" TextWrapping="Wrap" />
                     <ComboBox x:Name="cmbType" Header="Catégorie" DisplayMemberPath="Nom" HorizontalAlignment="Stretch" />

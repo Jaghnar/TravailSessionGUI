@@ -43,6 +43,7 @@ namespace TravailGUI
             txtNumero.Text = "Numéro : " + activite.NumActivite;
             txtType.Text = "Catégorie : " + activite.NomType;
             txtPrix.Text = "Prix : " + activite.PrixAffiche;
+            txtMoyenne.Text = "Moyenne : " + activite.MoyenneAffichee;
             imgActivite.Source = activite.ImageAffichee;
 
             if (SingletonActivite.Instance.EstAdmin)
@@ -55,10 +56,34 @@ namespace TravailGUI
                 txtCout.Visibility = Visibility.Collapsed;
             }
 
-            // Manque les séances et la moyenne des notes
+            try
+            {
+                listeSeances.ItemsSource = SingletonSeance.Instance.ObtenirSeances(activite.NumActivite);
+
+                if (listeSeances.Items.Count == 0)
+                    txtMessage.Text = "Aucune séance disponible.";
+                else
+                    txtMessage.Text = "";
+            }
+            catch (Exception ex)
+            {
+                txtMessage.Text = ex.Message;
+            }
             // Relier les inscriptions et les évaluations avec la partie des autres
         }
 
+        private void DetailsSeance_Click(object sender, RoutedEventArgs e)
+        {
+            Seance? seance = listeSeances.SelectedItem as Seance;
+
+            if (seance == null)
+            {
+                txtMessage.Text = "Sélectionnez une séance.";
+                return;
+            }
+
+            Frame.Navigate(typeof(PageDetailsSeance), seance);
+        }
         private void Retour_Click(object sender, RoutedEventArgs e)
         {
             Frame.Navigate(typeof(PageActivites));

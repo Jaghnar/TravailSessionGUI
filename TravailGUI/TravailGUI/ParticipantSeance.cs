@@ -9,6 +9,16 @@ namespace TravailGUI
         public string NumAdherent { get; set; } = "";
         public string Nom { get; set; } = "";
         public string Prenom { get; set; } = "";
-        public decimal? Note { get; set; }
+        public int? Note { get; set; }
+        public string NoteAffichee
+        {
+            get
+            {
+                if (Note == null)
+                    return "Non évalué";
+
+                return Note.ToString();
+            }
+        }
     }
 }
