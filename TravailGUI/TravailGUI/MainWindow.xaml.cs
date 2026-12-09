@@ -23,6 +23,7 @@ namespace TravailGUI
         public MainWindow()
         {
             InitializeComponent();
+            GestionFenetre.FenetrePrincipale = this;
 
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
@@ -30,8 +31,6 @@ namespace TravailGUI
             log = SingletonLogin.getInstance();
             ActualiserPermission();
             ContentFrame.Navigate(typeof(PageActivites));
-           // navActivites.IsSelected = true;
-            
         }
 
         private void ActualiserPermission()

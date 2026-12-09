@@ -11,11 +11,12 @@ namespace TravailGUI
 
         public Administrateur(string nom) { 
             nomUtilisateur = nom;       
+           // motDePasse = pwd;
         }
 
         public override string ToString()
         {
-
+            return $"{nomUtilisateur}";
         }
     }
 }

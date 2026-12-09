@@ -32,22 +32,113 @@ namespace TravailGUI
             listeAdministrateurs.ItemsSource = admin.administrateurs;
         }
 
-        private void Button_Click_Ajout(object sender, RoutedEventArgs e)
+        private async void Button_Click_Ajout(object sender, RoutedEventArgs e)
         {
+            string nom = txtNomUtilisateur.Text;
+            string pwd = txtMotDePasse.Password;
+
             if (Validation())
             {
-                Administrateur admin = new Administrateur()
+                string err = SingletonAdmin.getInstance().ajoutAdmin(nom, pwd);
+
+                if (err == "")
                 {
-                    nomUtilisateur = txtNomUtilisateur.Text,
-                    motDePasse = txtMotDePasse.Password,
+                    ContentDialog message = new ContentDialog()
+                    {
+                        Title = "Succès",
+                        Content = "Administrateur ajouté.",
+                        CloseButtonText = "OK",
+                        XamlRoot = this.Content.XamlRoot
+                    };
+
+                    await message.ShowAsync();
+
+                    txtNomUtilisateur.Text = "";
+                    txtMotDePasse.Password = "";
+                    txtConfMotDePasse.Password = "";
                 }
-                ;
+                else
+                {
+                    txtNomUtilisateur.Description = err;
+                }
             }
         }
 
         private bool Validation()
         {
-            return true;
+            bool valide = true;
+            if(string.IsNullOrWhiteSpace(txtNomUtilisateur.Text))
+            {
+                txtNomUtilisateur.Description = "Nom d'utilisateur requis";
+                valide = false;
+            }
+            if (string.IsNullOrWhiteSpace(txtMotDePasse.Password))
+            {
+                txtMotDePasse.Description = "Mot de passe requis";
+                valide = false;
+            }
+            if (string.IsNullOrWhiteSpace(txtConfMotDePasse.Password))
+            {
+                txtConfMotDePasse.Description = "Confirmation requise";
+                valide = false;
+            }
+            if(txtMotDePasse.Password != txtConfMotDePasse.Password)
+            {
+                txtConfMotDePasse.Description = "Les mots de passe ne correspondent pas.";
+                valide = false;
+            }
+            return valide;
+        }
+
+        private async void btnExportAdherents(object sender, RoutedEventArgs e)
+        {/*
+            var picker = new Windows.Storage.Pickers.FileSavePicker();
+
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
+
+            picker.SuggestedFileName = "Adherents";
+            picker.FileTypeChoices.Add("Fichier CSV", new List<string>() { ".csv" });
+
+            Windows.Storage.StorageFile file = await picker.PickSaveFileAsync();
+
+            if (file != null)
+            {
+                List<string> lignes = new List<string>();
+                lignes.Add("num_adherant;nom;prenom;adresse;date_naissance;age");
+
+               
+                //lignes.AddRange(SingletonAdherent.getInstance().ListeCSV);
+
+
+                await Windows.Storage.FileIO.WriteLinesAsync(file, lignes, Windows.Storage.Streams.UnicodeEncoding.Utf8);
+
+            }*/
+        }
+        private void btnExportActivites(object sender, RoutedEventArgs e)
+        {/*
+            var picker = new Windows.Storage.Pickers.FileSavePicker();
+
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(GestionFenetre.FenetrePrincipale);
+            WinRT.Interop.InitializeWithWindow.Initialize(picker, hWnd);
+
+            picker.SuggestedFileName = "Adherents";
+            picker.FileTypeChoices.Add("Fichier CSV", new List<string>() { ".csv" });
+
+            Windows.Storage.StorageFile file = await picker.PickSaveFileAsync();
+
+            if (file != null)
+            {
+                List<string> lignes = new List<string>();
+                lignes.Add("num_adherant;nom;prenom;adresse;date_naissance;age");
+                
+
+                //lignes.AddRange(SingletonAdherent.getInstance().ListeCSV);
+
+
+                await Windows.Storage.FileIO.WriteLinesAsync(file, lignes, Windows.Storage.Streams.UnicodeEncoding.Utf8);
+
+            }*/
         }
     }
 }

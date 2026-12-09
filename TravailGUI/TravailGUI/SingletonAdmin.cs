@@ -55,5 +55,44 @@ namespace TravailGUI
                     connect.Close();
             }
         }
+
+        public string ajoutAdmin(string nom, string pwd)
+        {
+            try
+            {
+                commande.Connection = connect;
+                commande.CommandText = "INSERT INTO administrateurs (nom_Utilisateur, mot_de_passe) VALUES (@nom, @pwd)";
+                commande.Parameters.Clear(); // Nettoie les paramètres de commande, juste au cas.
+
+                commande.Parameters.AddWithValue("@nom", nom);
+                commande.Parameters.AddWithValue("@pwd", pwd);
+
+                connect.Open();
+
+                int ligneAffect = commande.ExecuteNonQuery(); // Envoie la requête SQL: modification seulement.
+                if (ligneAffect > 0)
+                {
+                    administrateurs.Add(new Administrateur(nom));
+                    return "";
+                }
+                return "Erreur lors de l'ajout de l'administrateur.";
+            }
+            catch (MySqlException e)
+            {
+                System.Diagnostics.Debug.WriteLine(e.Message);
+                
+                // Code 1062 = Clé unique / primaire déjà existante dans MySQL
+                if (e.Number == 1062)
+                {
+                    return "Ce nom d'utilisateur existe déjà.";
+                }
+                return "Erreur de base de données : " + e.Message;
+            }
+            finally
+            {
+                if(connect.State == ConnectionState.Open)
+                    connect.Close() ;
+            }
+        }
     }
 }

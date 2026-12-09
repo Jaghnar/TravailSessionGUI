@@ -125,35 +125,50 @@
                         Foreground="#20243A"
                         TextWrapping="Wrap"/>
 
-                    <TextBlock
-                        Text="Nom d'utilisateur"
-                        FontWeight="SemiBold"
-                        Foreground="#454B60"/>
+                    <!-- Bloc Nom d'utilisateur -->
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Text="Nom d'utilisateur"
+                            FontWeight="SemiBold"
+                            Foreground="#454B60"/>
 
-                    <TextBox
-                        x:Name="txtNomUtilisateur"
-                        PlaceholderText="Ex. : admin01"
-                        Height="42"/>
+                        <TextBox
+                            x:Name="txtNomUtilisateur"
+                            PlaceholderText="Ex. : admin01"
+                            Padding="12,10"
+                            VerticalContentAlignment="Center"/>
 
-                    <TextBlock
-                        Text="Mot de passe"
-                        FontWeight="SemiBold"
-                        Foreground="#454B60"/>
+                       
+                    </StackPanel>
 
-                    <PasswordBox
-                        x:Name="txtMotDePasse"
-                        PlaceholderText="Mot de passe"
-                        Height="42"/>
+                    <!-- Bloc Mot de passe -->
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Text="Mot de passe"
+                            FontWeight="SemiBold"
+                            Foreground="#454B60"/>
+
+                        <PasswordBox
+                            x:Name="txtMotDePasse"
+                            PlaceholderText="Mot de passe"
+                            Padding="12,10"
+                            VerticalContentAlignment="Center"/>
                     
-                    <TextBlock
-                         Text="Confirmez le mot de passe"
-                         FontWeight="SemiBold"
-                         Foreground="#454B60"/>
+                    </StackPanel>
 
-                    <PasswordBox
-                         x:Name="txtConfMotDePasse"
-                         PlaceholderText="Mot de passe"
-                         Height="42"/>
+                    <!-- Bloc Confirmation mot de passe -->
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Text="Confirmez le mot de passe"
+                            FontWeight="SemiBold"
+                            Foreground="#454B60"/>
+
+                        <PasswordBox
+                            x:Name="txtConfMotDePasse"
+                            PlaceholderText="Mot de passe"
+                            Padding="12,10"
+                            VerticalContentAlignment="Center"/>
+                    </StackPanel>
 
                     <Button
                         Content="Ajouter l'administrateur"
@@ -163,13 +178,12 @@
                         HorizontalAlignment="Stretch"
                         Click="Button_Click_Ajout"/>
 
-                    <TextBlock
-                        x:Name="lblMessage"
-                        Text=""
-                        Foreground="#D14343"
-                        TextWrapping="Wrap"/>
-
+                    <Button Content="Exporter les adhérents (CSV)" 
+                            Click="btnExportAdherents" />
+                    <Button Content="Exporter les activités (CSV)" 
+                            Click="btnExportActivites" />
                 </StackPanel>
+
             </Border>
 
         </Grid>
