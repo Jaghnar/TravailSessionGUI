@@ -6,7 +6,7 @@ namespace TravailGUI
 {
     public class TypeActivite
     {
-        public string IdType { get; set; } = "";
+        public int IdType { get; set; }
         public string Nom { get; set; } = "";
     }
 }

@@ -1,9 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Globalization;
-using Microsoft.UI.Xaml;
+﻿using Microsoft.UI.Xaml;
 using MySql.Data.MySqlClient;
+using Mysqlx.Crud;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Text;
 
 namespace TravailGUI
 {
@@ -52,8 +54,9 @@ namespace TravailGUI
             using MySqlConnection connexion = Connexion();
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = connexion;
-            commande.CommandText = "SELECT a.num_activite, a.nomActivite, a.idType, a.image, a.coutOrganisation, a.prixVente, t.nomType FROM activites a" +
-                "INNER JOIN typeactivite t ON a.idType = t.idType ORDER BY a.nomActivite";
+            commande.CommandText = "SELECT a.num_activite, a.nomActivite, a.idType, a.image, a.coutOrganisation, a.prixVente, t.nomType, " +
+            "(SELECT AVG(p.note) FROM participations p INNER JOIN seances s ON p.idSeance = s.idSeance WHERE s.activite = a.num_activite) FROM activites a " +
+            "INNER JOIN typeActivite t ON a.idType = t.idType ORDER BY a.nomActivite";
 
             connexion.Open();
             using MySqlDataReader lecteur = commande.ExecuteReader();
@@ -61,13 +64,15 @@ namespace TravailGUI
             while (lecteur.Read())
             {
                 Activite activite = new Activite();
-                activite.NumActivite = lecteur.GetString(0);
+                activite.NumActivite = lecteur.GetInt32(0);
                 activite.Nom = lecteur.GetString(1);
-                activite.IdType = lecteur.GetString(2);
+                activite.IdType = lecteur.GetInt32(2);
                 activite.Image = lecteur.GetString(3);
                 activite.CoutOrganisation = Convert.ToDecimal(lecteur.GetValue(4));
                 activite.PrixVente = Convert.ToDecimal(lecteur.GetValue(5));
                 activite.NomType = lecteur.GetString(6);
+                if (!lecteur.IsDBNull(7))
+                    activite.Moyenne = Convert.ToDecimal(lecteur.GetValue(7));
                 liste.Add(activite);
             }
 
@@ -88,7 +93,7 @@ namespace TravailGUI
             while (lecteur.Read())
             {
                 TypeActivite type = new TypeActivite();
-                type.IdType = lecteur.GetString(0);
+                type.IdType = lecteur.GetInt32(0);
                 type.Nom = lecteur.GetString(1);
                 liste.Add(type);
             }
@@ -101,8 +106,7 @@ namespace TravailGUI
             using MySqlConnection connexion = Connexion();
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = connexion;
-            commande.CommandText = "INSERT INTO activites(num_activite, nomActivite, idType, image, coutOrganisation, prixVente) VALUES(@numero, @nom, @type, @image, @cout, @prix)";
-            commande.Parameters.AddWithValue("@numero", activite.NumActivite);
+            commande.CommandText = "INSERT INTO activites(nomActivite, idType, image, coutOrganisation, prixVente) VALUES(@nom, @type, @image, @cout, @prix)";
             commande.Parameters.AddWithValue("@nom", activite.Nom);
             commande.Parameters.AddWithValue("@type", activite.IdType);
             commande.Parameters.AddWithValue("@image", activite.Image);
@@ -131,7 +135,7 @@ namespace TravailGUI
             commande.ExecuteNonQuery();
         }
 
-        public void SupprimerActivite(string numero)
+        public void SupprimerActivite(int numero)
         {
             VerifierAdmin();
             using MySqlConnection connexion = Connexion();
@@ -151,8 +155,7 @@ namespace TravailGUI
             using MySqlConnection connexion = Connexion();
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = connexion;
-            commande.CommandText = "INSERT INTO typeactivite(idType, nomType) VALUES(@id, @nom)";
-            commande.Parameters.AddWithValue("@id", type.IdType);
+            commande.CommandText = "INSERT INTO typeactivite(nomType) VALUES(@nom)";
             commande.Parameters.AddWithValue("@nom", type.Nom);
 
             connexion.Open();
@@ -173,7 +176,7 @@ namespace TravailGUI
             commande.ExecuteNonQuery();
         }
 
-        public void SupprimerType(string id)
+        public void SupprimerType(int id)
         {
             VerifierAdmin();
             using MySqlConnection connexion = Connexion();
@@ -195,9 +198,9 @@ namespace TravailGUI
 
             foreach (Activite activite in ObtenirActivites())
             {
-                csv += ChampCsv(activite.NumActivite) + ";" +
+                csv += activite.NumActivite + ";" +
                        ChampCsv(activite.Nom) + ";" +
-                       ChampCsv(activite.IdType) + ";" +
+                       activite.IdType + ";" +
                        ChampCsv(activite.Image) + ";" +
                        activite.CoutOrganisation + ";" +
                        activite.PrixVente + "\n";
@@ -218,8 +221,5 @@ namespace TravailGUI
 
             return "\"" + valeur.Replace("\"", "\"\"") + "\"";
         }
-
-        // Adapter les identifiants quand ils seront en AUTO_INCREMENT
-        // Ajouter les seances et les notes quand la BD sera finie
     }
 }

@@ -23,14 +23,57 @@ namespace TravailGUI
     /// </summary>
     public sealed partial class PageDetailsSeance : Page
     {
+        private SingletonSeance singleton = SingletonSeance.Instance;
         public PageDetailsSeance()
         {
             InitializeComponent();
         }
 
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            panneauParticipants.Visibility = Visibility.Collapsed;
+            listeParticipants.ItemsSource = null;
+            txtMessage.Text = "";
+
+            Seance? seance = e.Parameter as Seance;
+
+            if (seance == null)
+            {
+                txtMessage.Text = "Aucune séance sélectionnée.";
+                return;
+            }
+
+            txtNomActivite.Text = seance.NomActivite;
+            txtNumero.Text = seance.IdSeance.ToString();
+            txtDate.Text = seance.DateAffichee;
+            txtHeure.Text = seance.HeureAffichee;
+            txtPlaces.Text = seance.PlacesDisponibles + " / " + seance.NbPlaces;
+
+            if (SingletonActivite.Instance.EstAdmin)
+            {
+                panneauParticipants.Visibility = Visibility.Visible;
+
+                try
+                {
+                    List<ParticipantSeance> participants = singleton.ObtenirParticipants(seance.IdSeance);
+                    listeParticipants.ItemsSource = participants;
+
+                    txtParticipants.Text = participants.Count + " participant(s) inscrit(s)";
+                }
+                catch (Exception ex)
+                {
+                    txtMessage.Text = ex.Message;
+                }
+            }
+
+            // Relier les inscriptions et les évaluations avec la partie des adhérents
+        }
         private void Retour_Click(object sender, RoutedEventArgs e)
         {
-            Frame.Navigate(typeof(PageSeances));
+            if (Frame.CanGoBack)
+                Frame.GoBack();
+            else
+                Frame.Navigate(typeof(PageSeances));
         }
     }
 }

@@ -7,7 +7,7 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
-    
+
     <ScrollViewer>
         <StackPanel Padding="28" Spacing="16">
             <TextBlock Text="Ajouter une séance" FontSize="32" FontWeight="SemiBold" Foreground="#153653" />
@@ -15,15 +15,18 @@
                 <StackPanel Spacing="7">
                     <ComboBox x:Name="cmbActivite" Header="Activité" DisplayMemberPath="Nom" HorizontalAlignment="Stretch" />
                     <TextBlock x:Name="errActivite" Foreground="#B42318" TextWrapping="Wrap" />
-                    <DatePicker x:Name="dpDebut" Header="Date de début" />
-                    <TimePicker x:Name="tpDebut" Header="Heure de début" ClockIdentifier="24HourClock" />
-                    <TextBlock x:Name="errDebut" Foreground="#B42318" TextWrapping="Wrap" />
-                    <DatePicker x:Name="dpFin" Header="Date de fin" />
-                    <TimePicker x:Name="tpFin" Header="Heure de fin" ClockIdentifier="24HourClock" />
-                    <TextBlock x:Name="errFin" Foreground="#B42318" TextWrapping="Wrap" />
-                    <TextBox x:Name="txtPlaces" Header="Nombre de places disponibles" />
+
+                    <DatePicker x:Name="dpDate" Header="Date de la séance" />
+                    <TextBlock x:Name="errDate" Foreground="#B42318" TextWrapping="Wrap" />
+
+                    <TimePicker x:Name="tpHeure" Header="Heure de la séance" ClockIdentifier="24HourClock" />
+                    <TextBlock x:Name="errHeure" Foreground="#B42318" TextWrapping="Wrap" />
+
+                    <TextBox x:Name="txtPlaces" Header="Nombre de places" />
                     <TextBlock x:Name="errPlaces" Foreground="#B42318" TextWrapping="Wrap" />
+
                     <TextBlock x:Name="txtMessage" Foreground="#B42318" TextWrapping="Wrap" />
+
                     <StackPanel Orientation="Horizontal" Spacing="10">
                         <Button x:Name="btnEnregistrer" Content="Enregistrer" Click="Enregistrer_Click" Background="#087E8B" Foreground="White" />
                         <Button Content="Annuler" Click="Retour_Click" />
