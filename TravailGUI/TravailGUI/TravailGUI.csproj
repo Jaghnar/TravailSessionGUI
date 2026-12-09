@@ -19,12 +19,9 @@
     <None Remove="PageActivites.xaml" />
     <None Remove="PageAdherents.xaml" />
     <None Remove="PageAdmin.xaml" />
-    <None Remove="PageAjoutActivite.xaml" />
-    <None Remove="PageAjoutSeance.xaml" />
-    <None Remove="PageDetailsActivite.xaml" />
-    <None Remove="PageDetailsSeance.xaml" />
-    <None Remove="PageModificationActivite.xaml" />
-    <None Remove="PageModificationSeance.xaml" />
+    <None Remove="PageAjoutAdherents.xaml" />
+    <None Remove="PageDetailsAdherents.xaml" />
+    <None Remove="PageModifAdherents.xaml" />
     <None Remove="PageSeances.xaml" />
     <None Remove="UserLoginDialog.xaml" />
     <None Remove="PageTypeActivite.xaml" />
@@ -70,37 +67,17 @@
     <PackageReference Include="MySql.Data" Version="26.10.0" />
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageModificationSeance.xaml">
+    <Page Update="PageDetailsAdherents.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageDetailsSeance.xaml">
+    <Page Update="PageModifAdherents.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Page Update="PageAjoutSeance.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="PageTypeActivite.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="PageDetailsActivite.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="PageModificationActivite.xaml">
-      <Generator>MSBuild:Compile</Generator>
-    </Page>
-  </ItemGroup>
-  <ItemGroup>
-    <Page Update="PageAjoutActivite.xaml">
+    <Page Update="PageAjoutAdherents.xaml">
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>

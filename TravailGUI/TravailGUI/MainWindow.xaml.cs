@@ -73,29 +73,34 @@ namespace TravailGUI
             {
                 switch (item.Tag)
                 {
+                    case "Dashboard":
+                        if (ContentFrame.CurrentSourcePageType != typeof(MainPage))
+                            ContentFrame.Navigate(typeof(MainPage));
+                        break;
+
                     case "Administrateurs":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdmin))
-                        {
                             ContentFrame.Navigate(typeof(PageAdmin));
                         }
                         break;
+
                     case "Adherents":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdherents))
-                        {
                             ContentFrame.Navigate(typeof(PageAdherents));
-                        }
                         break;
+
                     case "Activites":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageActivites))
-                        {
                             ContentFrame.Navigate(typeof(PageActivites));
-                        }
                         break;
+
                     case "Seances":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageSeances))
-                        {
                             ContentFrame.Navigate(typeof(PageSeances));
-                        }
+                        break;
+
+                    case "Logout":
+                        // On ajoutera ici la navigation vers la page de connexion.
                         break;
                     case "Login":
                         login();
