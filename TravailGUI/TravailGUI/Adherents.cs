@@ -20,5 +20,6 @@ namespace TravailGUI
         public override string ToString()
         {
             return $"Numéro d'adhérent: {NumAdherent}, Nom : {NomAdherent}, Prénom  : {PrenomAdherent}, Adresse: {AdrAdherent}, Date de naissance : {DateNaissAdherent}, Âge: {AgeAdherent}";
+        }
     }
 }

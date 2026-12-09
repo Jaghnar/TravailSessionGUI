@@ -10,32 +10,81 @@
     Title="TravailGUI"
     mc:Ignorable="d">
 
-    <Window.SystemBackdrop>
-        <MicaBackdrop />
-    </Window.SystemBackdrop>
+    <Grid x:Name="AppTitleBar" Background="#EAF2F8">
+        <Grid.Resources>
+            <!-- Palette de couleurs tirée de la maquette -->
+            <SolidColorBrush x:Key="BleuNuitBrush" Color="#153653"/>
+            <SolidColorBrush x:Key="TurquoiseBrush" Color="#087E8B"/>
+            <SolidColorBrush x:Key="FondClairBrush" Color="#EAF2F8"/>
 
-    <Grid x:Name="AppTitleBar">
+            <!-- Surcharge des styles natifs du NavigationView WinUI 3 -->
+            <SolidColorBrush x:Key="NavigationViewDefaultPaneBackground" Color="#153653"/>
+            <SolidColorBrush x:Key="NavigationViewExpandedPaneBackground" Color="#153653"/>
+            <SolidColorBrush x:Key="NavigationViewContentBackground" Color="#EAF2F8"/>
+            <SolidColorBrush x:Key="NavigationViewContentGridBorderBrush" Color="Transparent"/>
+
+            <!-- Couleurs du texte et des icônes dans le menu -->
+            <SolidColorBrush x:Key="NavigationViewItemForeground" Color="#E2E8F0"/>
+            <SolidColorBrush x:Key="NavigationViewItemForegroundPointerOver" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="NavigationViewItemForegroundSelected" Color="#FFFFFF"/>
+            <SolidColorBrush x:Key="NavigationViewItemForegroundDisabled" Color="#64748B"/>
+
+            <!-- Fond des boutons au survol et à la sélection -->
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundPointerOver" Color="#1E496E"/>
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelected" Color="#087E8B"/>
+            <SolidColorBrush x:Key="NavigationViewItemBackgroundSelectedPointerOver" Color="#0A93A2"/>
+
+            <!-- Pilule verticale à gauche de l'élément actif -->
+            <SolidColorBrush x:Key="NavigationViewSelectionIndicatorForeground" Color="#FFFFFF"/>
+        </Grid.Resources>
 
         <NavigationView
             x:Name="NavView"
             PaneDisplayMode="Left"
+            OpenPaneLength="240"
+            IsPaneToggleButtonVisible="False"
             IsBackButtonVisible="Collapsed"
             IsSettingsVisible="False"
-            ItemInvoked="NavView_ItemInvoked"
-            Foreground="White">
+            ItemInvoked="NavView_ItemInvoked">
 
+            <!-- En-tête du menu latéral avec le logo CENTRE LOISIRS -->
+            <NavigationView.PaneHeader>
+                <StackPanel Margin="16,24,16,24" HorizontalAlignment="Center" Spacing="8">
+                    <!-- Remplacez ce bloc par <Image Source="ms-appx:///Assets/logo.png" Height="80"/> si vous avez le fichier image -->
+                    <Viewbox Width="72" Height="45">
+                        <Canvas Width="100" Height="60">
+                            <Polygon Points="10,55 38,15 65,55" Fill="#FFFFFF"/>
+                            <Polygon Points="42,55 68,20 92,55" Fill="#CBD5E1"/>
+                            <Path Data="M 5,52 Q 50,32 95,52" Stroke="#087E8B" StrokeThickness="5" Fill="Transparent"/>
+                        </Canvas>
+                    </Viewbox>
+
+                    <TextBlock
+                        Text="CENTRE"
+                        Foreground="White"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        CharacterSpacing="80"
+                        HorizontalAlignment="Center"/>
+                    <TextBlock
+                        Text="LOISIRS"
+                        Foreground="White"
+                        FontSize="20"
+                        FontWeight="Bold"
+                        CharacterSpacing="80"
+                        Margin="0,-8,0,0"
+                        HorizontalAlignment="Center"/>
+                </StackPanel>
+            </NavigationView.PaneHeader>
+
+            <!-- Éléments principaux de navigation -->
             <NavigationView.MenuItems>
-
-                <NavigationViewItemHeader
-                    Content="Centre d'activités"
-                    IsEnabled="False"/>
 
                 <NavigationViewItem
                     x:Name="navAdmin"
                     Content="Administrateurs"
                     Tag="Administrateurs"
                     IsEnabled="False">
-
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Contact"/>
                     </NavigationViewItem.Icon>
@@ -46,7 +95,6 @@
                     Content="Adhérents"
                     Tag="Adherents"
                     IsEnabled="False">
-
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="People"/>
                     </NavigationViewItem.Icon>
@@ -57,7 +105,6 @@
                     Content="Activités"
                     Tag="Activites"
                     IsEnabled="False">
-
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Calendar"/>
                     </NavigationViewItem.Icon>
@@ -68,7 +115,6 @@
                     Content="Séances"
                     Tag="Seances"
                     IsEnabled="False">
-
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="Clock"/>
                     </NavigationViewItem.Icon>
@@ -76,16 +122,18 @@
 
             </NavigationView.MenuItems>
 
+            <!-- Bas du menu latéral (Connexion / Déconnexion) -->
             <NavigationView.FooterMenuItems>
+
+                <NavigationViewItemSeparator/>
 
                 <NavigationViewItem
                     x:Name="navLogin"
                     Content="Connexion"
                     Tag="Login"
                     IsEnabled="True">
-
                     <NavigationViewItem.Icon>
-                        <SymbolIcon Symbol="LeaveChat"/>
+                        <SymbolIcon Symbol="Permissions"/>
                     </NavigationViewItem.Icon>
                 </NavigationViewItem>
 
@@ -94,7 +142,6 @@
                     Content="Déconnexion"
                     Tag="Logout"
                     IsEnabled="False">
-
                     <NavigationViewItem.Icon>
                         <SymbolIcon Symbol="LeaveChat"/>
                     </NavigationViewItem.Icon>
@@ -102,9 +149,9 @@
 
             </NavigationView.FooterMenuItems>
 
-            <Frame x:Name="ContentFrame"/>
+            <!-- Zone d'affichage des pages -->
+            <Frame x:Name="ContentFrame" Background="#EAF2F8"/>
 
         </NavigationView>
-
     </Grid>
 </Window>
