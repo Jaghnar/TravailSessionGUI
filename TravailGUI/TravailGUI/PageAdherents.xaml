@@ -8,8 +8,467 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-        <TextBlock Foreground="Black" Text="Adherents" />
+    <!--  GRILLE PRINCIPALE  -->
+    <Grid Background="#EEF4FA">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="175" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!--  BANDEAU SUPÉRIEUR  -->
+        <Grid Grid.Row="0">
+
+            <Border CornerRadius="0,0,15,15">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Offset="0" Color="#E8F4FF" />
+                        <GradientStop Offset="0.6" Color="#B9DDF7" />
+                        <GradientStop Offset="1" Color="#67ACD8" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+
+            <!--  MONTAGNES DÉCORATIVES  -->
+            <Canvas IsHitTestVisible="False">
+
+                <Polygon
+                    Fill="#FFFFFF"
+                    Opacity="0.35"
+                    Points="500,175 700,35 880,175" />
+
+                <Polygon
+                    Fill="#6EAEDB"
+                    Opacity="0.35"
+                    Points="680,175 900,10 1100,175" />
+
+                <Polygon
+                    Fill="#3D8FBD"
+                    Opacity="0.30"
+                    Points="850,175 1080,45 1300,175" />
+
+                <Polygon
+                    Fill="#176B9A"
+                    Opacity="0.25"
+                    Points="1050,175 1240,65 1450,175" />
+
+            </Canvas>
+
+            <!--  TITRE ET BOUTON AJOUTER  -->
+            <Grid Margin="30,20" VerticalAlignment="Center">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!--  TITRE  -->
+                <StackPanel
+                    Grid.Column="0"
+                    VerticalAlignment="Center"
+                    Spacing="8">
+
+                    <TextBlock
+                        FontSize="32"
+                        FontWeight="Bold"
+                        Foreground="#17365D"
+                        Text="Gestion des adhérents"
+                        TextWrapping="Wrap" />
+
+                    <TextBlock
+                        FontSize="16"
+                        Foreground="#354F6B"
+                        Text="Consultez et gérez les membres du centre de loisirs."
+                        TextWrapping="Wrap" />
+
+                </StackPanel>
+
+                <!--  BOUTON AJOUTER  -->
+                <Button
+                    x:Name="btnAjouterAdherent"
+                    Grid.Column="1"
+                    Height="48"
+                    Margin="20,0,0,0"
+                    Padding="18,10"
+                    Background="#087F91"
+                    BorderThickness="0"
+                    Click="btnAjouterAdherent_Click"
+                    CornerRadius="10"
+                    FontSize="14"
+                    FontWeight="Bold"
+                    Foreground="White">
+
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+
+                        <FontIcon FontSize="16" Glyph="&#xE710;" />
+
+                        <TextBlock VerticalAlignment="Center" Text="Ajouter un adhérent" />
+
+                    </StackPanel>
+
+                </Button>
+
+            </Grid>
+
+        </Grid>
+
+        <!--  BARRE DE RECHERCHE  -->
+        <Border
+            Grid.Row="1"
+            Margin="30,20,30,20"
+            Padding="12"
+            Background="White"
+            BorderBrush="#D5E1ED"
+            BorderThickness="1"
+            CornerRadius="12">
+
+            <Grid ColumnSpacing="12">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <SymbolIcon
+                    Width="25"
+                    Height="25"
+                    VerticalAlignment="Center"
+                    Foreground="#52718D"
+                    Symbol="Find" />
+
+                <TextBox
+                    x:Name="txtRecherche"
+                    Grid.Column="1"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    FontSize="15"
+                    PlaceholderText="Rechercher par nom, prénom ou numéro d'identification..."
+                    TextChanged="txtRecherche_TextChanged" />
+
+            </Grid>
+
+        </Border>
+
+        <!--  TABLEAU DES ADHÉRENTS  -->
+        <Border
+            Grid.Row="2"
+            Margin="30,0,30,30"
+            Background="White"
+            BorderBrush="#D5E1ED"
+            BorderThickness="1"
+            CornerRadius="14">
+
+            <Grid>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!--  EN-TÊTE DU TABLEAU  -->
+                <Border
+                    Grid.Row="0"
+                    Padding="15"
+                    Background="#E6F0FA"
+                    CornerRadius="14,14,0,0">
+
+                    <Grid ColumnSpacing="12">
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.7*" />
+                            <ColumnDefinition Width="1.7*" />
+                            <ColumnDefinition Width="1.6*" />
+                            <ColumnDefinition Width="1.8*" />
+                            <ColumnDefinition Width="0.7*" />
+                            <ColumnDefinition Width="2.5*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="Bold"
+                            Foreground="#17365D"
+                            Text="ADHÉRENT" />
+
+                        <TextBlock
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="Bold"
+                            Foreground="#17365D"
+                            Text="N° IDENTIFICATION"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            Grid.Column="2"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="Bold"
+                            Foreground="#17365D"
+                            Text="DATE DE NAISSANCE"
+                            TextWrapping="Wrap" />
+
+                        <TextBlock
+                            Grid.Column="3"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="Bold"
+                            Foreground="#17365D"
+                            Text="ADRESSE" />
+
+                        <TextBlock
+                            Grid.Column="4"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="Bold"
+                            Foreground="#17365D"
+                            Text="ÂGE" />
+
+                        <TextBlock
+                            Grid.Column="5"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="12"
+                            FontWeight="Bold"
+                            Foreground="#17365D"
+                            Text="ACTIONS" />
+
+                    </Grid>
+
+                </Border>
+
+                <!--  LISTE DES ADHÉRENTS  -->
+                <ListView
+                    x:Name="lvAdherents"
+                    Grid.Row="1"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    IsItemClickEnabled="False"
+                    SelectionMode="None">
+
+                    <ListView.ItemTemplate>
+
+                        <DataTemplate x:DataType="local:Adherents">
+
+                            <Grid Padding="5,12" ColumnSpacing="12">
+
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="1.7*" />
+                                    <ColumnDefinition Width="1.7*" />
+                                    <ColumnDefinition Width="1.6*" />
+                                    <ColumnDefinition Width="1.8*" />
+                                    <ColumnDefinition Width="0.7*" />
+                                    <ColumnDefinition Width="2.5*" />
+                                </Grid.ColumnDefinitions>
+
+                                <!--  NOM ET PRÉNOM  -->
+                                <StackPanel
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="10">
+
+                                    <Border
+                                        Width="38"
+                                        Height="38"
+                                        Background="#D9EFF8"
+                                        CornerRadius="20">
+
+                                        <SymbolIcon
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"
+                                            Foreground="#087F91"
+                                            Symbol="Contact" />
+
+                                    </Border>
+
+                                    <StackPanel VerticalAlignment="Center">
+
+                                        <TextBlock
+                                            FontSize="14"
+                                            FontWeight="SemiBold"
+                                            Foreground="#17365D"
+                                            Text="{x:Bind Prenom}" />
+
+                                        <TextBlock
+                                            FontSize="13"
+                                            Foreground="#63768A"
+                                            Text="{x:Bind Nom}" />
+
+                                    </StackPanel>
+
+                                </StackPanel>
+
+                                <!--  NUMÉRO  -->
+                                <TextBlock
+                                    Grid.Column="1"
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="#354B63"
+                                    Text="{x:Bind Num_adherant}"
+                                    TextWrapping="Wrap" />
+
+                                <!--  DATE DE NAISSANCE  -->
+                                <TextBlock
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="#354B63"
+                                    Text="{x:Bind Date_naissance}"
+                                    TextWrapping="NoWrap" />
+
+                                <!--  ADRESSE  -->
+                                <TextBlock
+                                    Grid.Column="3"
+                                    VerticalAlignment="Center"
+                                    FontSize="13"
+                                    Foreground="#354B63"
+                                    MaxLines="2"
+                                    Text="{x:Bind Adresse}"
+                                    TextWrapping="Wrap" />
+
+                                <!--  ÂGE  -->
+                                <TextBlock
+                                    Grid.Column="4"
+                                    VerticalAlignment="Center"
+                                    FontSize="14"
+                                    Foreground="#354B63"
+                                    Text="{x:Bind Age}" />
+
+                                <!--  ACTIONS  -->
+                                <StackPanel
+                                    Grid.Column="5"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Orientation="Horizontal"
+                                    Spacing="6">
+
+                                    <!--  DÉTAILS  -->
+                                    <Button
+                                        Padding="8,6"
+                                        Background="#E3F2FA"
+                                        Click="btnDetails_Click"
+                                        CornerRadius="8"
+                                        Foreground="#176B9A"
+                                        Tag="{x:Bind}">
+
+                                        <StackPanel Orientation="Horizontal" Spacing="5">
+
+                                            <SymbolIcon
+                                                Width="16"
+                                                Height="16"
+                                                Symbol="View" />
+
+                                            <TextBlock Text="Détails" />
+
+                                        </StackPanel>
+
+                                    </Button>
+
+                                    <!--  MODIFIER  -->
+                                    <Button
+                                        Padding="8,6"
+                                        Background="#087F91"
+                                        Click="btnModifier_Click"
+                                        CornerRadius="8"
+                                        Foreground="White"
+                                        Tag="{x:Bind}">
+
+                                        <StackPanel Orientation="Horizontal" Spacing="5">
+
+                                            <SymbolIcon
+                                                Width="16"
+                                                Height="16"
+                                                Symbol="Edit" />
+
+                                            <TextBlock Text="Modifier" />
+
+                                        </StackPanel>
+
+                                    </Button>
+
+                                    <!--  SUPPRIMER  -->
+                                    <Button
+                                        Padding="8,6"
+                                        Background="#FCE8E8"
+                                        Click="btnSupprimer_Click"
+                                        CornerRadius="8"
+                                        Foreground="#C0392B"
+                                        Tag="{x:Bind}">
+
+                                        <StackPanel Orientation="Horizontal" Spacing="5">
+
+                                            <SymbolIcon
+                                                Width="16"
+                                                Height="16"
+                                                Symbol="Delete" />
+
+                                            <TextBlock Text="Supprimer" />
+
+                                        </StackPanel>
+
+                                    </Button>
+
+                                </StackPanel>
+
+                            </Grid>
+
+                        </DataTemplate>
+
+                    </ListView.ItemTemplate>
+
+                </ListView>
+                
+                <!--  INDICATEUR DE CHARGEMENT DE LA LISTE  -->
+                <ProgressRing
+                    x:Name="prRing"
+                    Grid.Row="1"
+                    Width="45"
+                    Height="45"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    IsActive="False"
+                    Visibility="Collapsed" />
+
+                <!--  BAS DU TABLEAU  -->
+                <Border
+                    Grid.Row="2"
+                    Padding="15"
+                    BorderBrush="#E0E8F0"
+                    BorderThickness="0,1,0,0">
+
+                    <Grid>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock
+                            x:Name="txtNombreAdherents"
+                            VerticalAlignment="Center"
+                            FontSize="13"
+                            Foreground="#64788D"
+                            Text="Liste des adhérents" />
+
+                        <TextBlock
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Foreground="#087F91"
+                            Text="Centre de loisirs" />
+
+                    </Grid>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+
 
     </Grid>
 </Page>
