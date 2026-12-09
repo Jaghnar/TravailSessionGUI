@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <Page
     x:Class="TravailGUI.PageAdmin"
     xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -8,7 +9,183 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <Grid>
-        <TextBlock Text="Admin" Foreground="Black"/>
+    <Grid Background="#F4F5F9" Padding="30">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- En-tête -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,25">
+            <TextBlock
+                Text="Gestion des administrateurs"
+                FontSize="30"
+                FontWeight="Bold"
+                Foreground="#20243A"/>
+
+            <TextBlock
+                Text="Consulter et gérer les comptes administrateurs"
+                FontSize="14"
+                Foreground="#777D91"
+                Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <!-- Contenu -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="20"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Liste des administrateurs -->
+            <Border
+                Grid.Column="0"
+                Background="White"
+                CornerRadius="12"
+                Padding="20">
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                        <TextBlock
+                            Text="Liste des administrateurs"
+                            FontSize="19"
+                            FontWeight="SemiBold"
+                            Foreground="#20243A"/>
+                    </StackPanel>
+
+                    <ListView
+                        Grid.Row="1"
+                        x:Name="listeAdministrateurs"
+                        SelectionMode="None">
+
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Border
+                                    Background="#F5F6FA"
+                                    CornerRadius="8"
+                                    Padding="15"
+                                    Margin="0,0,0,8">
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel Orientation="Horizontal"
+                                                    Spacing="12">
+                                            <FontIcon
+                                                Glyph="&#xE77B;"
+                                                FontSize="20"
+                                                Foreground="#7655C9"/>
+
+                                            <TextBlock
+                                                Text="{Binding nomUtilisateur}"
+                                                FontSize="15"
+                                                FontWeight="SemiBold"
+                                                Foreground="#20243A"
+                                                VerticalAlignment="Center"/>
+                                        </StackPanel>
+
+                                        <TextBlock
+                                            Grid.Column="1"
+                                            Text="Administrateur"
+                                            Foreground="#7655C9"
+                                            FontSize="12"
+                                            VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+
+                    </ListView>
+                </Grid>
+            </Border>
+
+            <!-- Formulaire d'ajout -->
+            <Border
+                Grid.Column="2"
+                Background="White"
+                CornerRadius="12"
+                Padding="20">
+
+                <StackPanel Spacing="15">
+
+                    <TextBlock
+                        Text="Ajouter un administrateur"
+                        FontSize="19"
+                        FontWeight="SemiBold"
+                        Foreground="#20243A"
+                        TextWrapping="Wrap"/>
+
+                    <!-- Bloc Nom d'utilisateur -->
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Text="Nom d'utilisateur"
+                            FontWeight="SemiBold"
+                            Foreground="#454B60"/>
+
+                        <TextBox
+                            x:Name="txtNomUtilisateur"
+                            PlaceholderText="Ex. : admin01"
+                            Padding="12,10"
+                            VerticalContentAlignment="Center"/>
+
+                       
+                    </StackPanel>
+
+                    <!-- Bloc Mot de passe -->
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Text="Mot de passe"
+                            FontWeight="SemiBold"
+                            Foreground="#454B60"/>
+
+                        <PasswordBox
+                            x:Name="txtMotDePasse"
+                            PlaceholderText="Mot de passe"
+                            Padding="12,10"
+                            VerticalContentAlignment="Center"/>
+                    
+                    </StackPanel>
+
+                    <!-- Bloc Confirmation mot de passe -->
+                    <StackPanel Spacing="6">
+                        <TextBlock
+                            Text="Confirmez le mot de passe"
+                            FontWeight="SemiBold"
+                            Foreground="#454B60"/>
+
+                        <PasswordBox
+                            x:Name="txtConfMotDePasse"
+                            PlaceholderText="Mot de passe"
+                            Padding="12,10"
+                            VerticalContentAlignment="Center"/>
+                    </StackPanel>
+
+                    <Button
+                        Content="Ajouter l'administrateur"
+                        Height="45"
+                        Background="#7655C9"
+                        Foreground="White"
+                        HorizontalAlignment="Stretch"
+                        Click="Button_Click_Ajout"/>
+
+                    <Button Content="Exporter les adhérents (CSV)" 
+                            Click="btnExportAdherents" />
+                    <Button Content="Exporter les activités (CSV)" 
+                            Click="btnExportActivites" />
+                </StackPanel>
+
+            </Border>
+
+        </Grid>
     </Grid>
 </Page>
