@@ -241,6 +241,7 @@
                         <Border Height="1" Background="#E1ECF4" Margin="0,6"/>
 
                         <!-- Section Exportation CSV -->
+                        <!--
                         <StackPanel Spacing="10">
                             <TextBlock
                                 Text="Exportation des données"
@@ -277,7 +278,7 @@
                                     <TextBlock Text="Exporter les activités (CSV)" FontWeight="SemiBold"/>
                                 </StackPanel>
                             </Button>
-                        </StackPanel>
+                        </StackPanel> -->
 
                     </StackPanel>
                 </ScrollViewer>

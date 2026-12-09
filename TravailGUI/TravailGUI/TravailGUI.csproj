@@ -23,6 +23,8 @@
     <None Remove="PageDetailsAdherents.xaml" />
     <None Remove="PageModifAdherents.xaml" />
     <None Remove="PageSeances.xaml" />
+    <None Remove="UserLoginDialog.xaml" />
+    <None Remove="PageTypeActivite.xaml" />
   </ItemGroup>
 
   <ItemGroup>
@@ -79,6 +81,11 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
   </ItemGroup>
+	<ItemGroup>
+		<Page Update="UserLoginDialog.xaml">
+			<Generator>MSBuild:Compile</Generator>
+		</Page>
+	</ItemGroup>
   <ItemGroup>
     <Page Update="PageSeances.xaml">
       <Generator>MSBuild:Compile</Generator>

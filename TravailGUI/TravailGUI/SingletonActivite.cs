@@ -26,7 +26,14 @@ namespace TravailGUI
         public string ChaineConnexion { get; set; } = "Server=cours.cegep3r.info;Database=a2026_420335-345ri_eq8;Uid=6362271;Pwd=6362271;";
         // Mettre la connexion de la BD dans la variable d'environnement pour cacher sur github (trouver enligne)
         // Environment.GetEnvironmentVariable("TRAVAILGUI_CONNEXION") ?? "";
-        public bool EstAdmin { get; set; } = false;
+        public bool EstAdmin 
+        {
+            get
+            {
+                SingletonLogin log = SingletonLogin.getInstance();
+                return log.estConnecte && log.roleUsager == "admin";
+            }
+        }
         // Mettre la MainWindow ici pour exporter le CSV.
         public Window? Fenetre { get; set; }
 

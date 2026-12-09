@@ -34,7 +34,7 @@ namespace TravailGUI
         }
 
         private void ActualiserPermission()
-        { 
+        {
 
             if (!log.estConnecte)
             {
@@ -44,6 +44,7 @@ namespace TravailGUI
                 navSeances.IsEnabled = false;
                 navLogin.IsEnabled = true;
                 navLogout.IsEnabled = false;
+
             }
             else if (log.roleUsager == "admin")
             {
@@ -65,6 +66,18 @@ namespace TravailGUI
             }
 
 
+            if (ContentFrame.Content is PageActivites pageAct)
+            {
+                pageAct.ActualiserPermission();
+            }
+            else if (ContentFrame.Content is PageSeances pageSea)
+            {
+                pageSea.ActualiserPermission();
+            }
+            else if (ContentFrame.Content is PageAdherents pageAdh)
+            {
+                pageAdh.ActualiserPermission();
+            }
         }
 
         private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
@@ -75,28 +88,25 @@ namespace TravailGUI
                 {
                     case "Administrateurs":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdmin))
-                        {
                             ContentFrame.Navigate(typeof(PageAdmin));
-                        }
                         break;
+
                     case "Adherents":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageAdherents))
-                        {
                             ContentFrame.Navigate(typeof(PageAdherents));
-                        }
                         break;
+
                     case "Activites":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageActivites))
-                        {
                             ContentFrame.Navigate(typeof(PageActivites));
-                        }
                         break;
+
                     case "Seances":
                         if (ContentFrame.CurrentSourcePageType != typeof(PageSeances))
-                        {
                             ContentFrame.Navigate(typeof(PageSeances));
-                        }
                         break;
+
+                   
                     case "Login":
                         login();
                         break;
@@ -137,11 +147,13 @@ namespace TravailGUI
             if (resultat == ContentDialogResult.Primary)
             {
                 log.Deconnecter();
-
                 ActualiserPermission();
 
-                ContentFrame.Content = null;
+                ContentFrame.Navigate(typeof(PageActivites));
+                ContentFrame.BackStack.Clear();
+
                 NavView.SelectedItem = null;
+                
             }
         }
 
