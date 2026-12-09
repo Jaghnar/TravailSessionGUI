@@ -201,6 +201,96 @@ namespace TravailGUI
         {
             Frame.Navigate(typeof(PageAjoutAdherents));
         }
+
+        
+        // =============================================
+        // GESTION RESPONSIVE DES BOUTONS
+        // =============================================
+
+        // Détecte le redimensionnement de la page
+        private void RootPage_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            ActualiserAffichageResponsive();
+        }
+
+        // Met à jour l'affichage des boutons
+        private void ActualiserAffichageResponsive()
+        {
+            // Largeur réelle disponible dans la page
+            double largeur = RootPage.ActualWidth;
+
+            // En dessous de 1100 pixels : mode compact
+            bool modeCompact = largeur < 1100;
+
+            // Bouton Ajouter
+            txtAjouterAdherent.Visibility = modeCompact
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+
+            btnAjouterAdherent.Padding = modeCompact
+                ? new Thickness(14, 10, 14, 10)
+                : new Thickness(18, 10, 18, 10);
+
+            // Actualiser les boutons de chaque adhérent affiché
+            AppliquerModeResponsive(lvAdherents, modeCompact);
+        }
+
+        // Applique le mode aux éléments contenus dans la liste
+        private void AppliquerModeResponsive(DependencyObject parent, bool modeCompact)
+        {
+            int nombreEnfants = VisualTreeHelper.GetChildrenCount(parent);
+
+            for (int i = 0; i < nombreEnfants; i++)
+            {
+                DependencyObject enfant = VisualTreeHelper.GetChild(parent, i);
+
+                if (enfant is FrameworkElement element)
+                {
+                    // Textes des boutons
+                    switch (element.Name)
+                    {
+                        case "txtDetails":
+                        case "txtModifier":
+                        case "txtSupprimer":
+
+                            element.Visibility = modeCompact
+                                ? Visibility.Collapsed
+                                : Visibility.Visible;
+
+                            break;
+                    }
+
+                    // Espacement des boutons
+                    if (element is Button bouton)
+                    {
+                        if (bouton.Name == "btnDetails" ||
+                            bouton.Name == "btnModifier" ||
+                            bouton.Name == "btnSupprimer")
+                        {
+                            bouton.Padding = modeCompact
+                                ? new Thickness(9)
+                                : new Thickness(8, 6, 8, 6);
+                        }
+                    }
+                }
+
+                // Parcourir les éléments enfants
+                AppliquerModeResponsive(enfant, modeCompact);
+            }
+        }
+
+        // Appliquer le mode aux nouveaux adhérents
+        private void lvAdherents_ContainerContentChanging(
+            ListViewBase sender,
+            ContainerContentChangingEventArgs args)
+        {
+            if (args.InRecycleQueue)
+                return;
+
+            bool modeCompact = RootPage.ActualWidth < 1100;
+
+            AppliquerModeResponsive(args.ItemContainer, modeCompact);
+        }
     }
 }
    

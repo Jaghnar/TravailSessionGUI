@@ -14,14 +14,20 @@
         RowDefinitions="Auto,*,Auto"
         RowSpacing="12">
 
+        <!-- ========================================== -->
         <!-- EN-TÊTE -->
+        <!-- ========================================== -->
+
         <Grid
             Grid.Row="0"
             Height="125"
             MaxWidth="950"
             HorizontalAlignment="Stretch">
 
-            <Border Background="#DCEBF8" CornerRadius="18">
+            <Border
+                Background="#DCEBF8"
+                CornerRadius="18">
+
                 <Grid ColumnDefinitions="Auto,*,Auto">
 
                     <!-- RETOUR -->
@@ -37,7 +43,10 @@
                         Foreground="#087F91"
                         ToolTipService.ToolTip="Retour à la page précédente">
 
-                        <FontIcon FontSize="20" Glyph="&#xE72B;" />
+                        <FontIcon
+                            FontSize="20"
+                            Glyph="&#xE72B;" />
+
                     </Button>
 
                     <!-- TITRE -->
@@ -65,6 +74,7 @@
                             Foreground="#52677F"
                             Text="Modifiez les informations personnelles de l'adhérent."
                             TextWrapping="Wrap" />
+
                     </StackPanel>
 
                     <!-- ICÔNE -->
@@ -83,13 +93,17 @@
                             FontSize="34"
                             Foreground="#087F91"
                             Glyph="&#xE70F;" />
+
                     </Border>
 
                 </Grid>
             </Border>
         </Grid>
 
+        <!-- ========================================== -->
         <!-- CARTE DU FORMULAIRE -->
+        <!-- ========================================== -->
+
         <Border
             Grid.Row="1"
             MaxWidth="950"
@@ -99,7 +113,9 @@
             BorderThickness="1"
             CornerRadius="18">
 
-            <Grid Padding="25" RowSpacing="12">
+            <Grid
+                Padding="25"
+                RowSpacing="12">
 
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto" />
@@ -125,7 +141,10 @@
                     Grid.Row="1"
                     Fill="#E4EDF5" />
 
-                <!-- NUMÉRO -->
+                <!-- ================================== -->
+                <!-- NUMÉRO D'ADHÉRENT -->
+                <!-- ================================== -->
+
                 <StackPanel
                     Grid.Row="2"
                     Spacing="5">
@@ -143,9 +162,13 @@
                         Foreground="#718096"
                         IsReadOnly="True"
                         PlaceholderText="Numéro de l'adhérent" />
+
                 </StackPanel>
 
+                <!-- ================================== -->
                 <!-- PRÉNOM ET NOM -->
+                <!-- ================================== -->
+
                 <Grid
                     Grid.Row="3"
                     ColumnSpacing="20">
@@ -177,6 +200,7 @@
                             FontSize="11"
                             Foreground="#D93025"
                             TextWrapping="Wrap" />
+
                     </StackPanel>
 
                     <!-- NOM -->
@@ -201,11 +225,15 @@
                             FontSize="11"
                             Foreground="#D93025"
                             TextWrapping="Wrap" />
+
                     </StackPanel>
 
                 </Grid>
 
+                <!-- ================================== -->
                 <!-- ADRESSE -->
+                <!-- ================================== -->
+
                 <StackPanel
                     Grid.Row="4"
                     Spacing="5">
@@ -229,74 +257,77 @@
                         FontSize="11"
                         Foreground="#D93025"
                         TextWrapping="Wrap" />
+
                 </StackPanel>
 
-                <!-- DATE ET INFORMATION -->
-                <Grid
+                <!-- ================================== -->
+                <!-- DATE DE NAISSANCE ET INFORMATION -->
+                <!-- ================================== -->
+
+                <StackPanel
                     Grid.Row="5"
-                    ColumnSpacing="20">
+                    Spacing="8">
 
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
+                    <TextBlock
+                        FontSize="13"
+                        FontWeight="SemiBold"
+                        Foreground="#17365D"
+                        Text="Date de naissance" />
 
-                    <!-- DATE DE NAISSANCE -->
-                    <StackPanel
-                        Grid.Column="0"
-                        Spacing="5">
+                    <DatePicker
+                        x:Name="dpDateNaissance"
+                        Height="40"
+                        HorizontalAlignment="Stretch"
+                        MaxYear="{x:Bind MaxYear, Mode=OneWay}" />
 
-                        <TextBlock
-                            FontSize="13"
-                            FontWeight="SemiBold"
-                            Foreground="#17365D"
-                            Text="Date de naissance" />
-
-                        <DatePicker
-                            x:Name="dpDateNaissance"
-                            Height="40"
-                            HorizontalAlignment="Stretch"
-                            MaxYear="{x:Bind MaxYear, Mode=OneWay}" />
-
-                        <TextBlock
-                            x:Name="lblErreurDate"
-                            FontSize="11"
-                            Foreground="#D93025"
-                            TextWrapping="Wrap" />
-                    </StackPanel>
-
-                    <!-- INFORMATION -->
+                    <!-- INFORMATION SOUS LE DATEPICKER -->
                     <Border
-                        Grid.Column="1"
-                        Padding="12"
-                        VerticalAlignment="Center"
+                        Padding="12,9"
                         Background="#EDF7FA"
                         BorderBrush="#C3E7EF"
                         BorderThickness="1"
                         CornerRadius="10">
 
-                        <StackPanel
-                            Orientation="Horizontal"
-                            Spacing="10">
+                        <Grid ColumnSpacing="10">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
 
                             <FontIcon
-                                VerticalAlignment="Center"
-                                FontSize="19"
+                                Grid.Column="0"
+                                Margin="0,2,0,0"
+                                VerticalAlignment="Top"
+                                FontSize="18"
                                 Foreground="#168C9A"
                                 Glyph="&#xE946;" />
 
                             <TextBlock
+                                Grid.Column="1"
                                 VerticalAlignment="Center"
                                 FontSize="12"
                                 Foreground="#31566F"
                                 Text="L'adhérent doit avoir au moins 18 ans. Son âge sera recalculé automatiquement."
                                 TextWrapping="Wrap" />
-                        </StackPanel>
+
+                        </Grid>
+
                     </Border>
 
-                </Grid>
+                    <!-- ERREUR DE DATE -->
+                    <TextBlock
+                        x:Name="lblErreurDate"
+                        FontSize="11"
+                        Foreground="#D93025"
+                        TextWrapping="Wrap" />
 
-                <!-- PROGRESS RING -->
+                </StackPanel>
+
+                <!-- ================================== -->
+                <!-- INDICATEUR DE CHARGEMENT -->
+                <!-- ================================== -->
+
                 <ProgressRing
                     x:Name="prRing"
                     Grid.Row="6"
@@ -306,7 +337,16 @@
                     IsActive="False"
                     Visibility="Collapsed" />
 
+                <!-- ================================== -->
+                <!-- ESPACE FLEXIBLE -->
+                <!-- ================================== -->
+
+                <Grid Grid.Row="7" />
+
+                <!-- ================================== -->
                 <!-- BOUTONS -->
+                <!-- ================================== -->
+
                 <Grid
                     Grid.Row="8"
                     Margin="0,5,0,0"
@@ -346,7 +386,10 @@
             </Grid>
         </Border>
 
+        <!-- ========================================== -->
         <!-- PIED DE PAGE -->
+        <!-- ========================================== -->
+
         <TextBlock
             Grid.Row="2"
             Margin="0,0,0,3"
