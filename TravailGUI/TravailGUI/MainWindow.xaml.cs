@@ -34,7 +34,7 @@ namespace TravailGUI
         }
 
         private void ActualiserPermission()
-        { 
+        {
 
             if (!log.estConnecte)
             {
@@ -44,6 +44,7 @@ namespace TravailGUI
                 navSeances.IsEnabled = false;
                 navLogin.IsEnabled = true;
                 navLogout.IsEnabled = false;
+
             }
             else if (log.roleUsager == "admin")
             {
@@ -65,6 +66,11 @@ namespace TravailGUI
             }
 
 
+            if (ContentFrame.Content is PageActivites pageAct)
+            {
+                pageAct.ActualiserPermission();
+
+            }
         }
 
         private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)

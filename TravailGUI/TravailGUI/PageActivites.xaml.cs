@@ -32,15 +32,19 @@ namespace TravailGUI
         public PageActivites()
         {
             InitializeComponent();
+            
         }
 
-        protected override void OnNavigatedTo(NavigationEventArgs e)
+        public void ActualiserPermission()
         {
             if (singleton.EstAdmin)
                 panneauAdmin.Visibility = Visibility.Visible;
             else
                 panneauAdmin.Visibility = Visibility.Collapsed;
-
+        }
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            ActualiserPermission();
             ChargerActivites();
         }
 
