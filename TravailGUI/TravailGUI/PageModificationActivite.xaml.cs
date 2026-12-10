@@ -34,7 +34,7 @@ namespace TravailGUI
         {
             if (!singleton.EstAdmin)
             {
-                btnEnregistrer.IsEnabled = false;
+                Frame.Navigate(typeof(PageActivites));
                 return;
             }
 

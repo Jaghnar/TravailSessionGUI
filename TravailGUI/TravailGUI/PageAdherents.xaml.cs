@@ -27,6 +27,17 @@ namespace TravailGUI
         public PageAdherents()
         {
             InitializeComponent();
+        }
+
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            SingletonLogin log = SingletonLogin.getInstance();
+
+            if (!log.estConnecte || log.roleUsager != "admin")
+            {
+                Frame.Navigate(typeof(PageActivites));
+                return;
+            }
 
             SingletonAdherents adherents = SingletonAdherents.getInstance();
 
@@ -50,8 +61,10 @@ namespace TravailGUI
                     SingletonAdherents.getInstance().ListeAdherents.Count +
                     " adhérents";
             }
-            catch (MySqlException ex)
+            catch (Exception ex)
             {
+                if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                    return;
                 ContentDialog dialog = new ContentDialog
                 {
                     Title = "Erreur",
@@ -72,6 +85,8 @@ namespace TravailGUI
         // Méthode pour voir détail ADH
         private void btnDetails_Click(object sender, RoutedEventArgs e)
         {
+            if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                return;
             // Récupérer l'adhérent sélectionné
             Adherents adherent = (Adherents)((Button)sender).Tag;
 
@@ -101,6 +116,8 @@ namespace TravailGUI
         // Méthode pour modifier infos ADH
         private void btnModifier_Click(object sender, RoutedEventArgs e)
         {
+            if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                return;
             //Récupérer l'adhérent sélectionné
             Adherents adherent = (Adherents)((Button)sender).Tag;
 
@@ -113,6 +130,8 @@ namespace TravailGUI
         // Méthode pour actualiser la liste selon la recherche
         private void actualiserRecherche()
         {
+            if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                return;
             string recherche = txtRecherche.Text.Trim();
 
             if (recherche == "")
@@ -137,6 +156,8 @@ namespace TravailGUI
 
         private async  void btnSupprimer_Click(object sender, RoutedEventArgs e)
         {
+            if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                return;
             Adherents adherent = (Adherents)((Button)sender).Tag;
 
             ContentDialog confirmation = new ContentDialog
@@ -176,8 +197,10 @@ namespace TravailGUI
 
                     await succes.ShowAsync();
                 }
-                catch (MySqlException ex)
+                catch (Exception ex)
                 {
+                    if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                        return;
                     ContentDialog erreur = new ContentDialog
                     {
                         Title = "Erreur",
@@ -199,6 +222,8 @@ namespace TravailGUI
 
         private void btnAjouterAdherent_Click(object sender, RoutedEventArgs e)
         {
+            if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                return;
             Frame.Navigate(typeof(PageAjoutAdherents));
         }
 

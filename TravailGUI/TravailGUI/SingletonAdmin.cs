@@ -18,7 +18,6 @@ namespace TravailGUI
 
         private SingletonAdmin() {
             administrateurs = new ObservableCollection<Administrateur>();
-            storeAdmin();
         }
 
         public static SingletonAdmin getInstance()
@@ -27,9 +26,16 @@ namespace TravailGUI
                 instance = new SingletonAdmin();
             return instance;
         }
+        private bool EstAdmin()
+        {
+            SingletonLogin log = SingletonLogin.getInstance();
 
+            return log.estConnecte && log.roleUsager == "admin";
+        }
         public void storeAdmin()
         {
+            if (!EstAdmin())
+                throw new Exception("Accès non autorisé.");
             administrateurs.Clear();
 
             try
@@ -48,6 +54,7 @@ namespace TravailGUI
             catch (MySqlException e)
             {
                 System.Diagnostics.Debug.WriteLine(e.Message);
+                throw;
             }
             finally
             {
@@ -58,6 +65,14 @@ namespace TravailGUI
 
         public string ajoutAdmin(string nom, string pwd)
         {
+            if (!EstAdmin())
+                return "Accès non autorisé.";
+
+            if (string.IsNullOrWhiteSpace(nom) || nom.Length > 32)
+                return "Nom d'utilisateur invalide.";
+
+            if (string.IsNullOrWhiteSpace(pwd) || pwd.Length > 60)
+                return "Mot de passe invalide.";
             try
             {
                 commande.Connection = connect;
@@ -86,7 +101,7 @@ namespace TravailGUI
                 {
                     return "Ce nom d'utilisateur existe déjà.";
                 }
-                return "Erreur de base de données : " + e.Message;
+                return "Impossible d'ajouter l'administrateur.";
             }
             finally
             {

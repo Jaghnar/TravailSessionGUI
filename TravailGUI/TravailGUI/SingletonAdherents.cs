@@ -29,6 +29,14 @@ namespace TravailGUI
             return instance;
         }
 
+        private void VerifierAdmin()
+        {
+            SingletonLogin log = SingletonLogin.getInstance();
+
+            if (!log.estConnecte || log.roleUsager != "admin")
+                throw new UnauthorizedAccessException("Accès non autorisé.");
+        }
+
         //Proprièté pr prendre la liste des adh converti en ToList D'ADH pour mon CSV
         public List<Adherents> ListeCSV => listeAdherents.ToList<Adherents>();
 
@@ -38,6 +46,7 @@ namespace TravailGUI
         public List<Adherents> ListeAdherentsCSV => listeAdherents.ToList<Adherents>();
         public async Task chargerAdherents() //charge la liste avec tous des des Adhs
         {
+            VerifierAdmin();
             List<Adherents> tempListe = new List<Adherents>(); //Liste temporaire pour recueillir les données
 
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -62,6 +71,7 @@ namespace TravailGUI
                 tempListe.Add(adherent);
             }
 
+            VerifierAdmin();
             listeAdherents.Clear(); //permet de vider la liste avant de la recharger
 
             foreach (Adherents adherent in tempListe)
@@ -73,6 +83,7 @@ namespace TravailGUI
         //Méthode pr supprime un adherent en fonction de son numero d'adherent
         public async Task supprimerAdherents(string num_adherant)
         {
+            VerifierAdmin();
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
 
@@ -98,6 +109,7 @@ namespace TravailGUI
         // Méthode pour ajouter un adhérent dans la BD
         public async Task ajouterAdherent(string nom, string prenom, string adresse, DateTime date_naissance)
         {
+            VerifierAdmin();
             using MySqlConnection con = new MySqlConnection(connectionString);
             using MySqlCommand commande = new MySqlCommand();
 
@@ -130,6 +142,7 @@ namespace TravailGUI
         //Méthode pour modifier un adhérent
         public async Task modifierAdherent(string num_adherant, string nom, string prenom, string adresse, DateTime date_naissance)
         {
+            VerifierAdmin();
             using MySqlConnection con = new MySqlConnection(connectionString);
 
             using MySqlCommand commande = new MySqlCommand();
@@ -155,6 +168,7 @@ namespace TravailGUI
         // Méthode pour récupérer les informations d'un adhérent
         public async Task<Adherents> obtenirAdherent(string num_adherant)
         {
+            VerifierAdmin();
             Adherents adherent = null;
 
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -192,6 +206,7 @@ namespace TravailGUI
         // Méthode pour récupérer les activités et les participations d'un adhérent
         public async Task<List<ActiviteParticipation>> obtenirParticipations(string num_adherant)
         {
+            VerifierAdmin();
             List<ActiviteParticipation> listeParticipations = new List<ActiviteParticipation>();
 
             using MySqlConnection con = new MySqlConnection(connectionString);
@@ -210,7 +225,7 @@ namespace TravailGUI
                                 ON p.idSeance = s.idSeance
                             INNER JOIN activites a
                                 ON s.activite = a.num_activite
-                            INNER JOIN typeActivite t
+                            INNER JOIN typeactivite t
                                 ON a.idType = t.idType
                             WHERE p.num_adherant = @num_adherant";
 
@@ -241,6 +256,46 @@ namespace TravailGUI
             return listeParticipations;
         }
 
+        public void ViderListe()
+        {
+            listeAdherents.Clear();
+        }
 
+        public async Task<string> ExporterAdherents()
+        {
+            VerifierAdmin();
+
+            await chargerAdherents();
+
+            VerifierAdmin();
+
+            string csv = "num_adherant;nom;prenom;adresse;date_naissance;age\n";
+
+            foreach (Adherents adherent in listeAdherents)
+            {
+                csv += ChampCsv(adherent.Num_adherant) + ";" +
+                       ChampCsv(adherent.Nom) + ";" +
+                       ChampCsv(adherent.Prenom) + ";" +
+                       ChampCsv(adherent.Adresse) + ";" +
+                       adherent.Date_naissance.ToString("yyyy-MM-dd") + ";" +
+                       adherent.Age + "\n";
+            }
+
+            return csv;
+        }
+
+        private string ChampCsv(string valeur)
+        {
+            if (valeur.StartsWith("=") || valeur.StartsWith("+") ||
+                valeur.StartsWith("-") || valeur.StartsWith("@") ||
+                valeur.StartsWith("\t") || valeur.StartsWith("\r") ||
+                valeur.StartsWith("\n"))
+            {
+                valeur = "'" + valeur;
+            }
+
+            return "\"" + valeur.Replace("\"", "\"\"") + "\"";
+        }
     }
+
 }

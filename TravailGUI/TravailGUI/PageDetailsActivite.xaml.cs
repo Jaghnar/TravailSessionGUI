@@ -58,6 +58,14 @@ namespace TravailGUI
 
             try
             {
+                foreach (Activite activiteBD in SingletonActivite.Instance.ObtenirActivites())
+                {
+                    if (activiteBD.NumActivite == activite.NumActivite)
+                    {
+                        txtMoyenne.Text = "Moyenne : " + activiteBD.MoyenneAffichee;
+                        break;
+                    }
+                }
                 listeSeances.ItemsSource = SingletonSeance.Instance.ObtenirSeances(activite.NumActivite);
 
                 if (listeSeances.Items.Count == 0)
@@ -67,9 +75,11 @@ namespace TravailGUI
             }
             catch (Exception ex)
             {
-                txtMessage.Text = ex.Message;
+                if (SingletonActivite.Instance.EstAdmin)
+                    txtMessage.Text = ex.Message;
+                else
+                    txtMessage.Text = "Impossible de charger les séances.";
             }
-            // Relier les inscriptions et les évaluations avec la partie des autres
         }
 
         private void DetailsSeance_Click(object sender, RoutedEventArgs e)

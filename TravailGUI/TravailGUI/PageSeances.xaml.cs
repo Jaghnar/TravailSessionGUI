@@ -32,10 +32,7 @@ namespace TravailGUI
 
         public void ActualiserPermission()
         {
-            SingletonLogin log = SingletonLogin.getInstance();
-            bool estAdmin = log.estConnecte && log.roleUsager == "admin";
-
-            if (estAdmin)
+            if (SingletonActivite.Instance.EstAdmin)
                 panneauAdmin.Visibility = Visibility.Visible;
             else
                 panneauAdmin.Visibility = Visibility.Collapsed;
@@ -43,10 +40,6 @@ namespace TravailGUI
 
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
-            if (SingletonActivite.Instance.EstAdmin)
-                panneauAdmin.Visibility = Visibility.Visible;
-            else
-                panneauAdmin.Visibility = Visibility.Collapsed;
             ActualiserPermission();
             ChargerSeances();
         }
@@ -62,7 +55,10 @@ namespace TravailGUI
             {
                 seances.Clear();
                 Filtrer();
-                txtMessage.Text = ex.Message;
+                if (SingletonActivite.Instance.EstAdmin)
+                    txtMessage.Text = ex.Message;
+                else
+                    txtMessage.Text = "Impossible de charger les séances.";
             }
         }
         private void Filtrer()

@@ -30,6 +30,33 @@
                 </StackPanel>
             </Border>
 
+            <Border x:Name="panneauAdherent" Background="White" CornerRadius="8" Padding="20" Visibility="Collapsed">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="Participation" FontSize="20" FontWeight="SemiBold" Foreground="#153653" />
+                    <TextBlock x:Name="txtEtatInscription" Foreground="#153653" TextWrapping="Wrap" />
+
+                    <Button x:Name="btnInscription" Content="M'inscrire à cette séance" Click="Inscription_Click" Background="#087E8B" Foreground="White" Visibility="Collapsed" />
+
+                    <StackPanel x:Name="panneauEvaluation" Spacing="8" Visibility="Collapsed">
+                        <TextBlock Text="Votre évaluation" FontSize="18" FontWeight="SemiBold" Foreground="#153653" />
+
+                        <ComboBox x:Name="cmbNote" Header="Note sur 5" PlaceholderText="Choisir une note" Width="180">
+                            <ComboBoxItem Content="0 / 5" />
+                            <ComboBoxItem Content="1 / 5" />
+                            <ComboBoxItem Content="2 / 5" />
+                            <ComboBoxItem Content="3 / 5" />
+                            <ComboBoxItem Content="4 / 5" />
+                            <ComboBoxItem Content="5 / 5" />
+                        </ComboBox>
+
+                        <TextBlock x:Name="errNote" Foreground="#B42318" TextWrapping="Wrap" />
+
+                        <Button Content="Enregistrer mon évaluation" Click="Evaluation_Click" Background="#087E8B" Foreground="White" />
+                        <TextBlock x:Name="txtEvaluation" Foreground="#27864A" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
             <Border x:Name="panneauParticipants" Background="White" CornerRadius="8" Padding="20" Visibility="Collapsed">
                 <StackPanel Spacing="10">
                     <TextBlock Text="Adhérents inscrits" FontSize="20" FontWeight="SemiBold" Foreground="#153653" />

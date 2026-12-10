@@ -56,6 +56,15 @@ namespace TravailGUI
             }
         }
 
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            if (!singleton.EstAdmin)
+            {
+                Frame.Navigate(typeof(PageActivites));
+                return;
+            }
+        }
+
         private void Enregistrer_Click(object sender, RoutedEventArgs e)
         {
             if (!singleton.EstAdmin)

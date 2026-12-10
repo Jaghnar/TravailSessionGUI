@@ -35,6 +35,14 @@ namespace TravailGUI
         {
             base.OnNavigatedTo(e);
 
+            SingletonLogin log = SingletonLogin.getInstance();
+
+            if (!log.estConnecte || log.roleUsager != "admin")
+            {
+                Frame.Navigate(typeof(PageActivites));
+                return;
+            }
+
             // Récupérer l'adhérent transmis par la page précédente
             if (e.Parameter is Adherents adherent)
             {
@@ -149,6 +157,8 @@ namespace TravailGUI
 
         private void btnModifier_Click(object sender, RoutedEventArgs e)
         {
+            if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                return;
             if (adherentSelectionne != null)
             {
                 Frame.Navigate(

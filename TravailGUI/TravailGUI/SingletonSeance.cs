@@ -160,6 +160,130 @@ namespace TravailGUI
             return liste;
         }
 
-        // Relier les inscriptions et les notes a la connexion des adherents.
+        private string VerifierAdherent()
+        {
+            SingletonLogin log = SingletonLogin.getInstance();
+
+            if (!log.estConnecte || log.roleUsager != "adherant")
+                throw new Exception("Vous devez être connecté comme adhérent.");
+
+            return log.nomUsager;
+        }
+
+        public int? ObtenirSeanceInscrite(int numActivite)
+        {
+            string numero = VerifierAdherent();
+
+            using MySqlConnection connexion = Connexion();
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = connexion;
+            commande.CommandText = "SELECT p.idSeance FROM participations p INNER JOIN seances s ON p.idSeance = s.idSeance WHERE p.num_adherant = @numero AND s.activite = @activite";
+
+            commande.Parameters.AddWithValue("@numero", numero);
+            commande.Parameters.AddWithValue("@activite", numActivite);
+
+            connexion.Open();
+
+            object? resultat = commande.ExecuteScalar();
+
+            if (resultat == null)
+                return null;
+
+            return Convert.ToInt32(resultat);
+        }
+
+        public void InscrireSeance(int idSeance)
+        {
+            string numero = VerifierAdherent();
+
+            using MySqlConnection connexion = Connexion();
+            connexion.Open();
+
+            using MySqlTransaction transaction = connexion.BeginTransaction(System.Data.IsolationLevel.ReadCommitted);
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = connexion;
+            commande.Transaction = transaction;
+
+            commande.Parameters.AddWithValue("@numero", numero);
+            commande.Parameters.AddWithValue("@id", idSeance);
+
+            commande.CommandText = "SELECT num_adherant FROM adherants WHERE num_adherant = @numero FOR UPDATE";
+
+            if (commande.ExecuteScalar() == null)
+                throw new Exception("Cet adhérent n'existe plus.");
+
+            commande.CommandText = "SELECT activite FROM seances WHERE idSeance = @id FOR UPDATE";
+
+            object? resultat = commande.ExecuteScalar();
+
+            if (resultat == null)
+                throw new Exception("Cette séance n'existe plus.");
+
+            commande.Parameters.AddWithValue("@activite", Convert.ToInt32(resultat));
+
+            commande.CommandText = "SELECT COUNT(*) FROM participations p INNER JOIN seances s ON p.idSeance = s.idSeance WHERE p.num_adherant = @numero AND s.activite = @activite";
+
+            if (Convert.ToInt32(commande.ExecuteScalar()) > 0)
+                throw new Exception("Vous êtes déjà inscrit à cette activité.");
+
+            commande.CommandText = "SELECT COUNT(*) FROM seances s WHERE s.idSeance = @id AND s.nbPlaces > (SELECT COUNT(*) FROM participations p WHERE p.idSeance = s.idSeance)";
+
+            if (Convert.ToInt32(commande.ExecuteScalar()) == 0)
+                throw new Exception("Cette séance est complète.");
+
+            commande.CommandText = "INSERT INTO participations(num_adherant, idSeance, note) VALUES(@numero, @id, NULL)";
+
+            commande.ExecuteNonQuery();
+
+            transaction.Commit();
+        }
+
+        public int? ObtenirNote(int idSeance)
+        {
+            string numero = VerifierAdherent();
+
+            using MySqlConnection connexion = Connexion();
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = connexion;
+            commande.CommandText = "SELECT note FROM participations WHERE num_adherant = @numero AND idSeance = @id";
+
+            commande.Parameters.AddWithValue("@numero", numero);
+            commande.Parameters.AddWithValue("@id", idSeance);
+
+            connexion.Open();
+
+            object? resultat = commande.ExecuteScalar();
+
+            if (resultat == null || resultat == DBNull.Value)
+                return null;
+
+            return Convert.ToInt32(resultat);
+        }
+
+        public void NoterSeance(int idSeance, int note)
+        {
+            string numero = VerifierAdherent();
+
+            if (note < 0 || note > 5)
+                throw new Exception("La note doit être entre 0 et 5.");
+
+            using MySqlConnection connexion = Connexion();
+            using MySqlCommand commande = new MySqlCommand();
+
+            commande.Connection = connexion;
+            commande.CommandText = "UPDATE participations SET note = @note WHERE num_adherant = @numero AND idSeance = @id";
+
+            commande.Parameters.AddWithValue("@numero", numero);
+            commande.Parameters.AddWithValue("@id", idSeance);
+            commande.Parameters.AddWithValue("@note", note);
+
+            connexion.Open();
+
+            if (commande.ExecuteNonQuery() == 0 && ObtenirNote(idSeance) != note)
+                throw new Exception("Vous devez être inscrit à cette séance.");
+        }
     }
 }

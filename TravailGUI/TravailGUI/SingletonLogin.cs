@@ -12,18 +12,20 @@ namespace TravailGUI
         static SingletonLogin instance = null;
         MySqlConnection connect = new MySqlConnection("Server=cours.cegep3r.info;Database=a2026_420335-345ri_eq8;Uid=9941251;Pwd=9941251");
         MySqlCommand commande = new MySqlCommand();
-        public string nomUsager { get; set; }
-        public string roleUsager { get; set; }
-        public bool estConnecte { get; set; }
+        public string nomUsager { get; private set; }
+        public string nomComplet { get; private set; }
+        public string roleUsager { get; private set; }
+        public bool estConnecte { get; private set; }
 
         private SingletonLogin()
         {
             Deconnecter();
         }
         
-        public void Connecter(string nomUsager,string roleUsager)
+        private void Connecter(string nomUsager,string roleUsager)
         {
             this.nomUsager = nomUsager;
+            this.nomComplet = nomUsager;
             this.roleUsager = roleUsager;
             estConnecte = true;
         }
@@ -31,6 +33,7 @@ namespace TravailGUI
         public void Deconnecter()
         {
             nomUsager = string.Empty;
+            nomComplet = string.Empty;
             roleUsager = string.Empty;
             estConnecte = false;
         }
@@ -43,6 +46,8 @@ namespace TravailGUI
         }
         public bool ConnectAdmin(string nom, string pwd)
         {
+            if (estConnecte)
+                return false;
             try
             {
                 commande.Connection = connect;
@@ -73,19 +78,24 @@ namespace TravailGUI
         }
         public bool ConnectAdherant(string numero)
         {
+            if (estConnecte)
+                return false;
             try
             {
                 commande.Connection = connect;
-                commande.CommandText = "SELECT num_adherant FROM adherants WHERE num_adherant = @numero;";
+                commande.CommandText = "SELECT num_adherant, prenom, nom FROM adherants WHERE num_adherant = @numero;";
                 commande.Parameters.Clear();
                 commande.Parameters.AddWithValue("@numero", numero);
                 connect.Open();
 
-                object resultat = commande.ExecuteScalar();
-                if (resultat != null)
+                using (MySqlDataReader lecteur = commande.ExecuteReader())
                 {
-                    Connecter(resultat.ToString(), "adherant");
-                    return true;
+                    if (lecteur.Read())
+                    {
+                        Connecter(lecteur.GetString(0), "adherant");
+                        nomComplet = lecteur.GetString(1) + " " + lecteur.GetString(2);
+                        return true;
+                    }
                 }
                 return false;
             }

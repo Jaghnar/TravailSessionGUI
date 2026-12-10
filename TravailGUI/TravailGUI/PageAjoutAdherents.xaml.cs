@@ -29,6 +29,16 @@ namespace TravailGUI
             InitializeComponent();
 
         }
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            SingletonLogin log = SingletonLogin.getInstance();
+
+            if (!log.estConnecte || log.roleUsager != "admin")
+            {
+                Frame.Navigate(typeof(PageActivites));
+                return;
+            }
+        }
 
         public DateTimeOffset MaxDate => DateTimeOffset.Now;
 
@@ -83,6 +93,8 @@ namespace TravailGUI
 
         private async void btnAjouter_Click(object sender, RoutedEventArgs e)
         {
+            if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                return;
             // On efface les anciens messages d'erreur
             lblErreurNom.Text = "";
             lblErreurPrenom.Text = "";
@@ -164,7 +176,23 @@ namespace TravailGUI
                 lblErreurDate.Text = "L'adhérent doit avoir au moins 18 ans.";
                 valide = false;
             }
+            if (nom.Length > 255)
+            {
+                lblErreurNom.Text = "Maximum 255 caractères.";
+                valide = false;
+            }
 
+            if (prenom.Length > 255)
+            {
+                lblErreurPrenom.Text = "Maximum 255 caractères.";
+                valide = false;
+            }
+
+            if (adresse.Length > 255)
+            {
+                lblErreurAdresse.Text = "Maximum 255 caractères.";
+                valide = false;
+            }
             // Si le formulaire contient des erreurs, on arrête
             if (!valide)
             {

@@ -32,7 +32,7 @@ namespace TravailGUI
         {
             if (!SingletonActivite.Instance.EstAdmin)
             {
-                btnEnregistrer.IsEnabled = false;
+                Frame.Navigate(typeof(PageSeances));
                 return;
             }
 
