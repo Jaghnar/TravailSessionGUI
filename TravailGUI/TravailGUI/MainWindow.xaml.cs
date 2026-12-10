@@ -24,6 +24,7 @@ namespace TravailGUI
         {
             InitializeComponent();
             GestionFenetre.FenetrePrincipale = this;
+            SingletonActivite.Instance.Fenetre = this;
 
             ExtendsContentIntoTitleBar = true;
             SetTitleBar(AppTitleBar);
@@ -31,38 +32,55 @@ namespace TravailGUI
             log = SingletonLogin.getInstance();
             ActualiserPermission();
             ContentFrame.Navigate(typeof(PageActivites));
+            NavView.SelectedItem = navActivites;
         }
 
         private void ActualiserPermission()
         {
+            bool estAdmin = log.estConnecte && log.roleUsager == "admin";
 
-            if (!log.estConnecte)
+            navAdmin.IsEnabled = estAdmin;
+            navAdherents.IsEnabled = estAdmin;
+            navStatistiques.IsEnabled = estAdmin;
+
+            if (estAdmin)
             {
-                navAdmin.IsEnabled = false;
-                navAdherents.IsEnabled = false;
-                navActivites.IsEnabled = false;
-                navSeances.IsEnabled = false;
+                navAdmin.Visibility = Visibility.Visible;
+                navAdherents.Visibility = Visibility.Visible;
+                navStatistiques.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                navAdmin.Visibility = Visibility.Collapsed;
+                navAdherents.Visibility = Visibility.Collapsed;
+                navStatistiques.Visibility = Visibility.Collapsed;
+            }
+
+            navActivites.IsEnabled = true;
+            navSeances.IsEnabled = true;
+
+            if (log.estConnecte)
+            {
+                navLogin.IsEnabled = false;
+                navLogin.Visibility = Visibility.Collapsed;
+                navLogout.IsEnabled = true;
+                navLogout.Visibility = Visibility.Visible;
+                txtUtilisateur.Text = log.nomComplet;
+                txtRole.Visibility = Visibility.Visible;
+
+                if (estAdmin)
+                    txtRole.Text = "Administrateur";
+                else
+                    txtRole.Text = "Adhérent";
+            }
+            else
+            {
                 navLogin.IsEnabled = true;
+                navLogin.Visibility = Visibility.Visible;
                 navLogout.IsEnabled = false;
-
-            }
-            else if (log.roleUsager == "admin")
-            {
-                navAdmin.IsEnabled = true;
-                navAdherents.IsEnabled = true;
-                navActivites.IsEnabled = true;
-                navSeances.IsEnabled = true;
-                navLogin.IsEnabled = false;
-                navLogout.IsEnabled = true;
-            }
-            else if (log.roleUsager == "adherant")
-            {
-                navAdmin.IsEnabled = false;
-                navAdherents.IsEnabled = true;
-                navActivites.IsEnabled = true;
-                navSeances.IsEnabled = true;
-                navLogin.IsEnabled = false;
-                navLogout.IsEnabled = true;
+                navLogout.Visibility = Visibility.Collapsed;
+                txtUtilisateur.Text = "Visiteur";
+                txtRole.Visibility = Visibility.Collapsed;
             }
 
 
@@ -74,10 +92,6 @@ namespace TravailGUI
             {
                 pageSea.ActualiserPermission();
             }
-            else if (ContentFrame.Content is PageAdherents pageAdh)
-            {
-                pageAdh.ActualiserPermission();
-            }
         }
 
         private void NavView_ItemInvoked(NavigationView sender, NavigationViewItemInvokedEventArgs args)
@@ -87,13 +101,19 @@ namespace TravailGUI
                 switch (item.Tag)
                 {
                     case "Administrateurs":
-                        if (ContentFrame.CurrentSourcePageType != typeof(PageAdmin))
-                            ContentFrame.Navigate(typeof(PageAdmin));
+                        if (log.estConnecte && log.roleUsager == "admin")
+                        {
+                            if (ContentFrame.CurrentSourcePageType != typeof(PageAdmin))
+                                ContentFrame.Navigate(typeof(PageAdmin));
+                        }
                         break;
 
                     case "Adherents":
-                        if (ContentFrame.CurrentSourcePageType != typeof(PageAdherents))
-                            ContentFrame.Navigate(typeof(PageAdherents));
+                        if (log.estConnecte && log.roleUsager == "admin")
+                        {
+                            if (ContentFrame.CurrentSourcePageType != typeof(PageAdherents))
+                                ContentFrame.Navigate(typeof(PageAdherents));
+                        }
                         break;
 
                     case "Activites":
@@ -105,8 +125,14 @@ namespace TravailGUI
                         if (ContentFrame.CurrentSourcePageType != typeof(PageSeances))
                             ContentFrame.Navigate(typeof(PageSeances));
                         break;
+                    case "Statistiques":
+                        if (log.estConnecte && log.roleUsager == "admin")
+                        {
+                            if (ContentFrame.CurrentSourcePageType != typeof(PageStatistiques))
+                                ContentFrame.Navigate(typeof(PageStatistiques));
+                        }
+                        break;
 
-                   
                     case "Login":
                         login();
                         break;
@@ -120,19 +146,30 @@ namespace TravailGUI
 
         public async void login()
         {
+            if (log.estConnecte)
+                return;
+
             UserLoginDialog dialog = new UserLoginDialog();
 
             dialog.XamlRoot = NavView.XamlRoot;
             dialog.DefaultButton = ContentDialogButton.Close;
 
             ContentDialogResult resultat = await dialog.ShowAsync();
-            if (resultat == ContentDialogResult.Primary)
+            if (resultat == ContentDialogResult.Primary && log.estConnecte)
             {
                 ActualiserPermission();
+
+                ContentFrame.Navigate(typeof(PageActivites));
+                ContentFrame.BackStack.Clear();
+
+                NavView.SelectedItem = navActivites;
             }
         }
          public async void logout()
         {
+            if (!log.estConnecte)
+                return;
+
             ContentDialog confirmation = new ContentDialog
             {
                 Title = "Confirmer la déconnexion",
@@ -147,12 +184,13 @@ namespace TravailGUI
             if (resultat == ContentDialogResult.Primary)
             {
                 log.Deconnecter();
+                SingletonAdherents.getInstance().ViderListe();
                 ActualiserPermission();
 
                 ContentFrame.Navigate(typeof(PageActivites));
                 ContentFrame.BackStack.Clear();
 
-                NavView.SelectedItem = null;
+                NavView.SelectedItem = navActivites;
                 
             }
         }

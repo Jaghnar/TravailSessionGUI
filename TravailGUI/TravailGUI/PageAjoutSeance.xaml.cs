@@ -53,7 +53,14 @@ namespace TravailGUI
                 btnEnregistrer.IsEnabled = false;
             }
         }
-
+        protected override void OnNavigatedTo(NavigationEventArgs e)
+        {
+            if (!SingletonActivite.Instance.EstAdmin)
+            {
+                Frame.Navigate(typeof(PageSeances));
+                return;
+            }
+        }
         private void Enregistrer_Click(object sender, RoutedEventArgs e)
         {
             if (!SingletonActivite.Instance.EstAdmin)

@@ -61,9 +61,11 @@ namespace TravailGUI
             using MySqlConnection connexion = Connexion();
             using MySqlCommand commande = new MySqlCommand();
             commande.Connection = connexion;
-            commande.CommandText = "SELECT a.num_activite, a.nomActivite, a.idType, a.image, a.coutOrganisation, a.prixVente, t.nomType, " +
+            commande.CommandText = "SELECT a.num_activite, a.nomActivite, a.idType, a.image, CASE WHEN @admin = 1 THEN a.coutOrganisation ELSE 0 END, a.prixVente, t.nomType, " +
             "(SELECT AVG(p.note) FROM participations p INNER JOIN seances s ON p.idSeance = s.idSeance WHERE s.activite = a.num_activite) FROM activites a " +
-            "INNER JOIN typeActivite t ON a.idType = t.idType ORDER BY a.nomActivite";
+            "INNER JOIN typeactivite t ON a.idType = t.idType ORDER BY a.nomActivite";
+
+            commande.Parameters.AddWithValue("@admin", EstAdmin ? 1 : 0);
 
             connexion.Open();
             using MySqlDataReader lecteur = commande.ExecuteReader();
@@ -88,6 +90,7 @@ namespace TravailGUI
 
         public List<TypeActivite> ObtenirTypes()
         {
+            VerifierAdmin();
             List<TypeActivite> liste = new List<TypeActivite>();
             using MySqlConnection connexion = Connexion();
             using MySqlCommand commande = new MySqlCommand();

@@ -43,6 +43,13 @@ namespace TravailGUI
         {
             base.OnNavigatedTo(e);
 
+            SingletonLogin log = SingletonLogin.getInstance();
+
+            if (!log.estConnecte || log.roleUsager != "admin")
+            {
+                Frame.Navigate(typeof(PageActivites));
+                return;
+            }
             // Récupérer l'adhérent transmis par la page précédente
             adherent = e.Parameter as Adherents;
 
@@ -98,6 +105,11 @@ namespace TravailGUI
         }
         private async void btnModifier_Click(object sender, RoutedEventArgs e)
         {
+            if (!SingletonLogin.getInstance().estConnecte || SingletonLogin.getInstance().roleUsager != "admin")
+                return;
+
+            if (adherent == null)
+                return;
             // Effacer les anciens messages d'erreur
             lblErreurNom.Text = "";
             lblErreurPrenom.Text = "";
@@ -154,7 +166,41 @@ namespace TravailGUI
                 lblErreurDate.Text = "L'adhérent doit avoir au moins 18 ans.";
                 valide = false;
             }
+            if (nom != "" && !System.Text.RegularExpressions.Regex.IsMatch(nom, regexNomPrenom))
+            {
+                lblErreurNom.Text = "Le format du nom est invalide.";
+                valide = false;
+            }
 
+            if (prenom != "" && !System.Text.RegularExpressions.Regex.IsMatch(prenom, regexNomPrenom))
+            {
+                lblErreurPrenom.Text = "Le format du prénom est invalide.";
+                valide = false;
+            }
+
+            if (adresse != "" && !System.Text.RegularExpressions.Regex.IsMatch(adresse, regexAdresse))
+            {
+                lblErreurAdresse.Text = "Format attendu : 123 rue Royale, Trois-Rivières.";
+                valide = false;
+            }
+
+            if (nom.Length > 255)
+            {
+                lblErreurNom.Text = "Maximum 255 caractères.";
+                valide = false;
+            }
+
+            if (prenom.Length > 255)
+            {
+                lblErreurPrenom.Text = "Maximum 255 caractères.";
+                valide = false;
+            }
+
+            if (adresse.Length > 255)
+            {
+                lblErreurAdresse.Text = "Maximum 255 caractères.";
+                valide = false;
+            }
             // Arrêter si les informations sont invalides
             if (!valide)
             {
@@ -183,9 +229,6 @@ namespace TravailGUI
                     adresse,
                     dateNaissance
                 );
-
-                // Actualiser la liste des adhérents
-                await SingletonAdherents.getInstance().chargerAdherents();
 
                 // Afficher le message de confirmation
                 ContentDialog succes = new ContentDialog

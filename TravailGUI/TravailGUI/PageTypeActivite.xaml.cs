@@ -33,10 +33,7 @@ namespace TravailGUI
         {
             if (!singleton.EstAdmin)
             {
-                txtMessage.Text = "Vous devez être administrateur.";
-                listeTypes.IsEnabled = false;
-                txtId.IsEnabled = false;
-                txtNom.IsEnabled = false;
+                Frame.Navigate(typeof(PageActivites));
                 return;
             }
 

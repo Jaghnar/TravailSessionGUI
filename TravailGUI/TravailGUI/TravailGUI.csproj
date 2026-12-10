@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
@@ -23,6 +23,7 @@
     <None Remove="PageDetailsAdherents.xaml" />
     <None Remove="PageModifAdherents.xaml" />
     <None Remove="PageSeances.xaml" />
+    <None Remove="PageStatistiques.xaml" />
     <None Remove="UserLoginDialog.xaml" />
     <None Remove="PageTypeActivite.xaml" />
   </ItemGroup>
@@ -65,6 +66,11 @@
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="*" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinApp" Version="*" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Page Update="PageStatistiques.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
     <Page Update="PageDetailsAdherents.xaml">
